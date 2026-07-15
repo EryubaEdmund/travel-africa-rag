@@ -3,13 +3,14 @@
 A FastAPI backend that helps travelers discover hotels and plan trips across
 Kenya and East Africa, powered by a fully layered RAG pipeline.
 
-## Project description / problem statement
+## What's new in this version
 
-Travelers researching Kenya & East Africa trips have to piece together
-information from many scattered sites. This project builds a single
-assistant that can answer natural-language questions ("affordable hotels in
-Diani near the beach", "plan a 6-day Kenya trip") by retrieving relevant,
-sourced hotel data and generating a grounded answer.
+The seed dataset's hotel names were previously 100% synthetic placeholders
+(e.g. "Diani Mid-Range Hotel 2"). This version replaces that with 18
+**real, manually-researched hotels** for Nairobi, Diani, and Maasai Mara
+(see `REAL_HOTELS` in `app/scraping/scraper.py`). The remaining 13
+locations still use clearly-labeled `[PLACEHOLDER]` records pending
+further research or live scraping.
 
 ## Architecture -- layered pipeline
 
@@ -26,12 +27,12 @@ sourced hotel data and generating a grounded answer.
 
 ## Data sources
 
-- Wikivoyage "Sleep" sections (CC-BY-SA, reuse-friendly).
-- A manually-curated seed dataset covering all 16 required locations,
-  used as a fallback per the assignment's own clause allowing manual
-  collection where scraping is difficult. NOTE: at this version the seed
-  dataset is fully templated/synthetic sample data (e.g. "Diani Mid-Range
-  Hotel 2"), not real hotel listings -- see the project roadmap.
+- `REAL_HOTELS` -- 18 genuine, manually-researched hotels for Nairobi,
+  Diani, and Maasai Mara.
+- `generate_placeholder_hotels()` -- clearly-labeled synthetic records for
+  the remaining 13 required locations.
+- Wikivoyage "Sleep" sections (CC-BY-SA) -- available but not yet the
+  default source.
 
 ## Setup
 

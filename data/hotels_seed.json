@@ -1,700 +1,582 @@
 [
   {
-    "hotel_name": "Nairobi Budget Hotel 1",
+    "hotel_name": "Fairmont The Norfolk",
     "location": "Nairobi",
     "county_or_region": "Nairobi",
     "country": "Kenya",
-    "description": "A budget hotel located in Nairobi, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 25-65",
-    "min_price_usd": 25,
-    "max_price_usd": 65,
+    "description": "A historic colonial-era hotel in Nairobi's CBD dating to 1904, known for its landscaped gardens, colonnaded terrace, and proximity to the National Museum and Nairobi National Park.",
+    "price_range": "USD 250-500",
+    "min_price_usd": 250,
+    "max_price_usd": 500,
     "amenities": [
-      "Free WiFi",
       "Swimming Pool",
-      "Airport Shuttle",
+      "Spa",
       "Restaurant",
       "Bar",
-      "Spa"
+      "Free WiFi",
+      "Airport Shuttle"
     ],
     "room_types": [
-      "Standard Room",
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Nairobi.",
-    "hotel_category": "Budget",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Nairobi Mid-Range Hotel 2",
+    "hotel_name": "Villa Rosa Kempinski Nairobi",
     "location": "Nairobi",
     "county_or_region": "Nairobi",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Nairobi, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 75-115",
-    "min_price_usd": 75,
-    "max_price_usd": 115,
+    "description": "A five-star hotel in Westlands with Nairobi's largest rooftop pool, geared toward business travelers and upscale city stays.",
+    "price_range": "USD 220-450",
+    "min_price_usd": 220,
+    "max_price_usd": 450,
     "amenities": [
-      "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
+      "Rooftop Pool",
       "Spa",
-      "Gym"
+      "Gym",
+      "Conference Rooms",
+      "Free WiFi"
     ],
     "room_types": [
       "Deluxe Room",
       "Suite",
-      "Family Room"
+      "Executive Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Nairobi.",
-    "hotel_category": "Mid-Range",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Nairobi Luxury Hotel 3",
+    "hotel_name": "Sarova Stanley",
     "location": "Nairobi",
     "county_or_region": "Nairobi",
     "country": "Kenya",
-    "description": "A luxury hotel located in Nairobi, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 190-230",
-    "min_price_usd": 190,
-    "max_price_usd": 230,
+    "description": "One of Nairobi's oldest hotels (built 1902) in the Central Business District, blending colonial history with modern business facilities.",
+    "price_range": "USD 180-350",
+    "min_price_usd": 180,
+    "max_price_usd": 350,
     "amenities": [
-      "Airport Shuttle",
       "Restaurant",
       "Bar",
-      "Spa",
       "Gym",
-      "Air Conditioning"
+      "Conference Rooms",
+      "Free WiFi"
     ],
     "room_types": [
-      "Suite",
-      "Family Room",
-      "Tented Camp"
+      "Standard Room",
+      "Suite"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Nairobi.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Nairobi Budget Hotel 4",
+    "hotel_name": "Hyatt Place Nairobi Westlands",
     "location": "Nairobi",
     "county_or_region": "Nairobi",
     "country": "Kenya",
-    "description": "A budget hotel located in Nairobi, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 40-80",
-    "min_price_usd": 40,
-    "max_price_usd": 80,
-    "amenities": [
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning",
-      "Game Drives"
-    ],
-    "room_types": [
-      "Family Room",
-      "Tented Camp",
-      "Villa"
-    ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Nairobi.",
-    "hotel_category": "Budget",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Mombasa Budget Hotel 1",
-    "location": "Mombasa",
-    "county_or_region": "Mombasa",
-    "country": "Kenya",
-    "description": "A budget hotel located in Mombasa, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 25-65",
-    "min_price_usd": 25,
-    "max_price_usd": 65,
+    "description": "A newer mid-range property in Westlands popular for its central location near the neighborhood's dining and shopping scene.",
+    "price_range": "USD 100-180",
+    "min_price_usd": 100,
+    "max_price_usd": 180,
     "amenities": [
       "Free WiFi",
-      "Swimming Pool",
-      "Airport Shuttle",
+      "Gym",
       "Restaurant",
-      "Bar",
-      "Spa"
+      "Airport Shuttle"
     ],
     "room_types": [
       "Standard Room",
-      "Deluxe Room",
-      "Suite"
+      "Deluxe Room"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Mombasa.",
-    "hotel_category": "Budget",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Mombasa Mid-Range Hotel 2",
-    "location": "Mombasa",
-    "county_or_region": "Mombasa",
-    "country": "Kenya",
-    "description": "A mid-range hotel located in Mombasa, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 75-115",
-    "min_price_usd": 75,
-    "max_price_usd": 115,
-    "amenities": [
-      "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym"
-    ],
-    "room_types": [
-      "Deluxe Room",
-      "Suite",
-      "Family Room"
-    ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Mombasa.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Mombasa Luxury Hotel 3",
-    "location": "Mombasa",
-    "county_or_region": "Mombasa",
+    "hotel_name": "Eka Hotel Nairobi",
+    "location": "Nairobi",
+    "county_or_region": "Nairobi",
     "country": "Kenya",
-    "description": "A luxury hotel located in Mombasa, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 190-230",
-    "min_price_usd": 190,
-    "max_price_usd": 230,
+    "description": "A mid-range business hotel near Wilson Airport, convenient for guests connecting to safari flights.",
+    "price_range": "USD 90-160",
+    "min_price_usd": 90,
+    "max_price_usd": 160,
     "amenities": [
-      "Airport Shuttle",
+      "Free WiFi",
       "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning"
+      "Conference Rooms",
+      "Airport Shuttle"
     ],
     "room_types": [
-      "Suite",
-      "Family Room",
-      "Tented Camp"
+      "Standard Room",
+      "Suite"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Mombasa.",
-    "hotel_category": "Luxury",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Mombasa Budget Hotel 4",
-    "location": "Mombasa",
-    "county_or_region": "Mombasa",
+    "hotel_name": "Kenya Comfort Hotel",
+    "location": "Nairobi",
+    "county_or_region": "Nairobi",
     "country": "Kenya",
-    "description": "A budget hotel located in Mombasa, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 40-80",
-    "min_price_usd": 40,
-    "max_price_usd": 80,
+    "description": "A budget-friendly hotel close to Nairobi's city center, offering basic, clean rooms for cost-conscious travelers.",
+    "price_range": "USD 25-55",
+    "min_price_usd": 25,
+    "max_price_usd": 55,
     "amenities": [
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning",
-      "Game Drives"
+      "Free WiFi",
+      "Restaurant"
     ],
     "room_types": [
-      "Family Room",
-      "Tented Camp",
-      "Villa"
+      "Standard Room"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Mombasa.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Diani Budget Hotel 1",
+    "hotel_name": "Diani Reef Beach Resort & Spa",
     "location": "Diani",
     "county_or_region": "Diani",
     "country": "Kenya",
-    "description": "A budget hotel located in Diani, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 25-65",
-    "min_price_usd": 25,
-    "max_price_usd": 65,
+    "description": "A large beachfront resort directly on Diani Beach with extensive activity and spa facilities, popular with families.",
+    "price_range": "USD 200-400",
+    "min_price_usd": 200,
+    "max_price_usd": 400,
     "amenities": [
-      "Free WiFi",
+      "Beach Access",
       "Swimming Pool",
-      "Airport Shuttle",
+      "Spa",
       "Restaurant",
-      "Bar",
-      "Spa"
+      "Water Sports"
     ],
     "room_types": [
-      "Standard Room",
       "Deluxe Room",
-      "Suite"
+      "Suite",
+      "Family Room"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Diani.",
-    "hotel_category": "Budget",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Diani Mid-Range Hotel 2",
+    "hotel_name": "Leopard Beach Resort & Spa",
     "location": "Diani",
     "county_or_region": "Diani",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Diani, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 75-115",
-    "min_price_usd": 75,
-    "max_price_usd": 115,
+    "description": "A beachfront resort set in tropical gardens on Diani Beach, known for its spa and multiple dining options.",
+    "price_range": "USD 180-380",
+    "min_price_usd": 180,
+    "max_price_usd": 380,
     "amenities": [
+      "Beach Access",
       "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
       "Spa",
-      "Gym"
+      "Restaurant"
     ],
     "room_types": [
       "Deluxe Room",
-      "Suite",
-      "Family Room"
+      "Suite"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Diani.",
-    "hotel_category": "Mid-Range",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Diani Luxury Hotel 3",
+    "hotel_name": "Baobab Beach Resort & Spa",
     "location": "Diani",
     "county_or_region": "Diani",
     "country": "Kenya",
-    "description": "A luxury hotel located in Diani, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 190-230",
-    "min_price_usd": 190,
-    "max_price_usd": 230,
+    "description": "A large all-inclusive-style resort spread across landscaped grounds near Diani Beach, popular with families and groups.",
+    "price_range": "USD 120-260",
+    "min_price_usd": 120,
+    "max_price_usd": 260,
     "amenities": [
-      "Airport Shuttle",
+      "Beach Access",
+      "Swimming Pool",
       "Restaurant",
       "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning"
+      "Kids Club"
     ],
     "room_types": [
-      "Suite",
-      "Family Room",
-      "Tented Camp"
+      "Standard Room",
+      "Family Room"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Diani.",
-    "hotel_category": "Luxury",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Diani Budget Hotel 4",
+    "hotel_name": "Papillon Lagoon Reef",
     "location": "Diani",
     "county_or_region": "Diani",
     "country": "Kenya",
-    "description": "A budget hotel located in Diani, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 40-80",
-    "min_price_usd": 40,
-    "max_price_usd": 80,
+    "description": "A mid-range beachfront hotel on Diani Beach offering straightforward, comfortable rooms close to the sand.",
+    "price_range": "USD 80-160",
+    "min_price_usd": 80,
+    "max_price_usd": 160,
     "amenities": [
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning",
-      "Game Drives"
-    ],
-    "room_types": [
-      "Family Room",
-      "Tented Camp",
-      "Villa"
-    ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Diani.",
-    "hotel_category": "Budget",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Naivasha Budget Hotel 1",
-    "location": "Naivasha",
-    "county_or_region": "Naivasha",
-    "country": "Kenya",
-    "description": "A budget hotel located in Naivasha, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 25-65",
-    "min_price_usd": 25,
-    "max_price_usd": 65,
-    "amenities": [
-      "Free WiFi",
+      "Beach Access",
       "Swimming Pool",
-      "Airport Shuttle",
       "Restaurant",
-      "Bar",
-      "Spa"
+      "Free WiFi"
     ],
     "room_types": [
       "Standard Room",
-      "Deluxe Room",
-      "Suite"
+      "Deluxe Room"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Naivasha.",
-    "hotel_category": "Budget",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Naivasha Mid-Range Hotel 2",
-    "location": "Naivasha",
-    "county_or_region": "Naivasha",
-    "country": "Kenya",
-    "description": "A mid-range hotel located in Naivasha, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 75-115",
-    "min_price_usd": 75,
-    "max_price_usd": 115,
-    "amenities": [
-      "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym"
-    ],
-    "room_types": [
-      "Deluxe Room",
-      "Suite",
-      "Family Room"
-    ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Naivasha.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Naivasha Luxury Hotel 3",
-    "location": "Naivasha",
-    "county_or_region": "Naivasha",
+    "hotel_name": "Eleven Pearl Boutique Hotel & Spa",
+    "location": "Diani",
+    "county_or_region": "Diani",
     "country": "Kenya",
-    "description": "A luxury hotel located in Naivasha, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 190-230",
-    "min_price_usd": 190,
-    "max_price_usd": 230,
-    "amenities": [
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning"
-    ],
-    "room_types": [
-      "Suite",
-      "Family Room",
-      "Tented Camp"
-    ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Naivasha.",
-    "hotel_category": "Luxury",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Naivasha Budget Hotel 4",
-    "location": "Naivasha",
-    "county_or_region": "Naivasha",
-    "country": "Kenya",
-    "description": "A budget hotel located in Naivasha, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 40-80",
-    "min_price_usd": 40,
-    "max_price_usd": 80,
-    "amenities": [
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning",
-      "Game Drives"
-    ],
-    "room_types": [
-      "Family Room",
-      "Tented Camp",
-      "Villa"
-    ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Naivasha.",
-    "hotel_category": "Budget",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Nakuru Budget Hotel 1",
-    "location": "Nakuru",
-    "county_or_region": "Nakuru",
-    "country": "Kenya",
-    "description": "A budget hotel located in Nakuru, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 25-65",
-    "min_price_usd": 25,
-    "max_price_usd": 65,
+    "description": "A small boutique hotel in Diani offering individually designed rooms and a more intimate, affordable alternative to the larger resorts.",
+    "price_range": "USD 45-90",
+    "min_price_usd": 45,
+    "max_price_usd": 90,
     "amenities": [
       "Free WiFi",
       "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa"
+      "Restaurant"
     ],
     "room_types": [
-      "Standard Room",
-      "Deluxe Room",
-      "Suite"
+      "Standard Room"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Nakuru.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Nakuru Mid-Range Hotel 2",
-    "location": "Nakuru",
-    "county_or_region": "Nakuru",
+    "hotel_name": "Diani Backpackers",
+    "location": "Diani",
+    "county_or_region": "Diani",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Nakuru, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 75-115",
-    "min_price_usd": 75,
-    "max_price_usd": 115,
+    "description": "A budget hostel-style stay near Diani Beach aimed at backpackers and travelers wanting the cheapest usable base in the area.",
+    "price_range": "USD 15-35",
+    "min_price_usd": 15,
+    "max_price_usd": 35,
     "amenities": [
-      "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym"
+      "Free WiFi",
+      "Shared Kitchen"
     ],
     "room_types": [
-      "Deluxe Room",
-      "Suite",
-      "Family Room"
+      "Dorm Room",
+      "Standard Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Nakuru.",
-    "hotel_category": "Mid-Range",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Nakuru Luxury Hotel 3",
-    "location": "Nakuru",
-    "county_or_region": "Nakuru",
-    "country": "Kenya",
-    "description": "A luxury hotel located in Nakuru, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 190-230",
-    "min_price_usd": 190,
-    "max_price_usd": 230,
-    "amenities": [
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning"
-    ],
-    "room_types": [
-      "Suite",
-      "Family Room",
-      "Tented Camp"
-    ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Nakuru.",
-    "hotel_category": "Luxury",
-    "contact_info": "",
-    "website_url": "",
-    "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
-  },
-  {
-    "hotel_name": "Nakuru Budget Hotel 4",
-    "location": "Nakuru",
-    "county_or_region": "Nakuru",
-    "country": "Kenya",
-    "description": "A budget hotel located in Nakuru, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 40-80",
-    "min_price_usd": 40,
-    "max_price_usd": 80,
-    "amenities": [
-      "Restaurant",
-      "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning",
-      "Game Drives"
-    ],
-    "room_types": [
-      "Family Room",
-      "Tented Camp",
-      "Villa"
-    ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Nakuru.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Maasai Mara Budget Hotel 1",
+    "hotel_name": "Governors' Camp",
     "location": "Maasai Mara",
     "county_or_region": "Maasai Mara",
     "country": "Kenya",
-    "description": "A budget hotel located in Maasai Mara, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 25-65",
-    "min_price_usd": 25,
-    "max_price_usd": 65,
+    "description": "One of the Mara's most historic tented camps, positioned on the Musiara Marsh inside the reserve with year-round wildlife activity nearby.",
+    "price_range": "USD 600-1000",
+    "min_price_usd": 600,
+    "max_price_usd": 1000,
     "amenities": [
-      "Free WiFi",
-      "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
-      "Spa"
+      "Game Drives",
+      "All-Inclusive Meals",
+      "Guided Walks",
+      "River View"
     ],
     "room_types": [
-      "Standard Room",
-      "Deluxe Room",
-      "Suite"
+      "Tented Camp"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Maasai Mara.",
-    "hotel_category": "Budget",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Maasai Mara Mid-Range Hotel 2",
+    "hotel_name": "Fairmont Mara Safari Club",
     "location": "Maasai Mara",
     "county_or_region": "Maasai Mara",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Maasai Mara, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 75-115",
-    "min_price_usd": 75,
-    "max_price_usd": 115,
+    "description": "A large-scale luxury lodge set on an island in the Mara River within a private conservancy, offering game drives and full-board dining.",
+    "price_range": "USD 400-700",
+    "min_price_usd": 400,
+    "max_price_usd": 700,
     "amenities": [
-      "Swimming Pool",
-      "Airport Shuttle",
-      "Restaurant",
-      "Bar",
+      "Game Drives",
+      "All-Inclusive Meals",
       "Spa",
-      "Gym"
+      "River View"
     ],
     "room_types": [
-      "Deluxe Room",
-      "Suite",
-      "Family Room"
+      "Tented Camp",
+      "Suite"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Maasai Mara.",
-    "hotel_category": "Mid-Range",
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Maasai Mara Luxury Hotel 3",
+    "hotel_name": "Kichwa Tembo Tented Camp",
     "location": "Maasai Mara",
     "county_or_region": "Maasai Mara",
     "country": "Kenya",
-    "description": "A luxury hotel located in Maasai Mara, offering comfortable accommodation for travelers exploring the area.",
-    "price_range": "USD 190-230",
-    "min_price_usd": 190,
-    "max_price_usd": 230,
+    "description": "A tented camp along the Oloolaimutia escarpment with a mix of classic and superior tents, offering an authentic safari base with modern comforts.",
+    "price_range": "USD 350-600",
+    "min_price_usd": 350,
+    "max_price_usd": 600,
     "amenities": [
-      "Airport Shuttle",
-      "Restaurant",
+      "Game Drives",
+      "All-Inclusive Meals",
       "Bar",
-      "Spa",
-      "Gym",
-      "Air Conditioning"
+      "Restaurant"
     ],
     "room_types": [
-      "Suite",
-      "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Maasai Mara.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
   },
   {
-    "hotel_name": "Maasai Mara Budget Hotel 4",
+    "hotel_name": "Mara Sopa Lodge",
     "location": "Maasai Mara",
     "county_or_region": "Maasai Mara",
     "country": "Kenya",
-    "description": "A budget hotel located in Maasai Mara, offering comfortable accommodation for travelers exploring the area.",
+    "description": "A mid-range lodge just outside the reserve boundary offering solid value with easy access to game drives.",
+    "price_range": "USD 150-300",
+    "min_price_usd": 150,
+    "max_price_usd": 300,
+    "amenities": [
+      "Game Drives",
+      "Swimming Pool",
+      "Restaurant",
+      "All-Inclusive Meals"
+    ],
+    "room_types": [
+      "Standard Room",
+      "Tented Camp"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
+  },
+  {
+    "hotel_name": "Ashnil Mara Camp",
+    "location": "Maasai Mara",
+    "county_or_region": "Maasai Mara",
+    "country": "Kenya",
+    "description": "A mid-range tented camp on the banks of the Mara River, popular for its river-view rooms and reasonable rates relative to in-reserve luxury camps.",
+    "price_range": "USD 150-280",
+    "min_price_usd": 150,
+    "max_price_usd": 280,
+    "amenities": [
+      "Game Drives",
+      "River View",
+      "All-Inclusive Meals",
+      "Bar"
+    ],
+    "room_types": [
+      "Tented Camp"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
+  },
+  {
+    "hotel_name": "Rhino Tourist Camp",
+    "location": "Maasai Mara",
+    "county_or_region": "Maasai Mara",
+    "country": "Kenya",
+    "description": "A budget tented camp a few minutes from the Oloolaimutia Gate, offering simple en-suite tents at a fraction of in-reserve camp prices.",
+    "price_range": "USD 50-100",
+    "min_price_usd": 50,
+    "max_price_usd": 100,
+    "amenities": [
+      "Game Drives (optional add-on)",
+      "Restaurant",
+      "Shared Bathrooms Available"
+    ],
+    "room_types": [
+      "Tented Camp"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Budget",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "manual-research://travel-africa-real-hotels-2026-07"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Mombasa Budget Hotel 1",
+    "location": "Mombasa",
+    "county_or_region": "Mombasa",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Mombasa and adding them to REAL_HOTELS.",
+    "price_range": "USD 25-65",
+    "min_price_usd": 25,
+    "max_price_usd": 65,
+    "amenities": [
+      "Free WiFi",
+      "Swimming Pool",
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa"
+    ],
+    "room_types": [
+      "Standard Room",
+      "Deluxe Room",
+      "Suite"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Budget",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Mombasa Mid-Range Hotel 2",
+    "location": "Mombasa",
+    "county_or_region": "Mombasa",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Mombasa and adding them to REAL_HOTELS.",
+    "price_range": "USD 75-115",
+    "min_price_usd": 75,
+    "max_price_usd": 115,
+    "amenities": [
+      "Swimming Pool",
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym"
+    ],
+    "room_types": [
+      "Deluxe Room",
+      "Suite",
+      "Family Room"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Mombasa Luxury Hotel 3",
+    "location": "Mombasa",
+    "county_or_region": "Mombasa",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Mombasa and adding them to REAL_HOTELS.",
+    "price_range": "USD 190-230",
+    "min_price_usd": 190,
+    "max_price_usd": 230,
+    "amenities": [
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym",
+      "Air Conditioning"
+    ],
+    "room_types": [
+      "Suite",
+      "Family Room",
+      "Tented Camp"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Mombasa Budget Hotel 4",
+    "location": "Mombasa",
+    "county_or_region": "Mombasa",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Mombasa and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -711,20 +593,260 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Maasai Mara.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Amboseli Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Naivasha Budget Hotel 1",
+    "location": "Naivasha",
+    "county_or_region": "Naivasha",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Naivasha and adding them to REAL_HOTELS.",
+    "price_range": "USD 25-65",
+    "min_price_usd": 25,
+    "max_price_usd": 65,
+    "amenities": [
+      "Free WiFi",
+      "Swimming Pool",
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa"
+    ],
+    "room_types": [
+      "Standard Room",
+      "Deluxe Room",
+      "Suite"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Budget",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Naivasha Mid-Range Hotel 2",
+    "location": "Naivasha",
+    "county_or_region": "Naivasha",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Naivasha and adding them to REAL_HOTELS.",
+    "price_range": "USD 75-115",
+    "min_price_usd": 75,
+    "max_price_usd": 115,
+    "amenities": [
+      "Swimming Pool",
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym"
+    ],
+    "room_types": [
+      "Deluxe Room",
+      "Suite",
+      "Family Room"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Naivasha Luxury Hotel 3",
+    "location": "Naivasha",
+    "county_or_region": "Naivasha",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Naivasha and adding them to REAL_HOTELS.",
+    "price_range": "USD 190-230",
+    "min_price_usd": 190,
+    "max_price_usd": 230,
+    "amenities": [
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym",
+      "Air Conditioning"
+    ],
+    "room_types": [
+      "Suite",
+      "Family Room",
+      "Tented Camp"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Naivasha Budget Hotel 4",
+    "location": "Naivasha",
+    "county_or_region": "Naivasha",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Naivasha and adding them to REAL_HOTELS.",
+    "price_range": "USD 40-80",
+    "min_price_usd": 40,
+    "max_price_usd": 80,
+    "amenities": [
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym",
+      "Air Conditioning",
+      "Game Drives"
+    ],
+    "room_types": [
+      "Family Room",
+      "Tented Camp",
+      "Villa"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Budget",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Nakuru Budget Hotel 1",
+    "location": "Nakuru",
+    "county_or_region": "Nakuru",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Nakuru and adding them to REAL_HOTELS.",
+    "price_range": "USD 25-65",
+    "min_price_usd": 25,
+    "max_price_usd": 65,
+    "amenities": [
+      "Free WiFi",
+      "Swimming Pool",
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa"
+    ],
+    "room_types": [
+      "Standard Room",
+      "Deluxe Room",
+      "Suite"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Budget",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Nakuru Mid-Range Hotel 2",
+    "location": "Nakuru",
+    "county_or_region": "Nakuru",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Nakuru and adding them to REAL_HOTELS.",
+    "price_range": "USD 75-115",
+    "min_price_usd": 75,
+    "max_price_usd": 115,
+    "amenities": [
+      "Swimming Pool",
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym"
+    ],
+    "room_types": [
+      "Deluxe Room",
+      "Suite",
+      "Family Room"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Mid-Range",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Nakuru Luxury Hotel 3",
+    "location": "Nakuru",
+    "county_or_region": "Nakuru",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Nakuru and adding them to REAL_HOTELS.",
+    "price_range": "USD 190-230",
+    "min_price_usd": 190,
+    "max_price_usd": 230,
+    "amenities": [
+      "Airport Shuttle",
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym",
+      "Air Conditioning"
+    ],
+    "room_types": [
+      "Suite",
+      "Family Room",
+      "Tented Camp"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Luxury",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Nakuru Budget Hotel 4",
+    "location": "Nakuru",
+    "county_or_region": "Nakuru",
+    "country": "Kenya",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Nakuru and adding them to REAL_HOTELS.",
+    "price_range": "USD 40-80",
+    "min_price_usd": 40,
+    "max_price_usd": 80,
+    "amenities": [
+      "Restaurant",
+      "Bar",
+      "Spa",
+      "Gym",
+      "Air Conditioning",
+      "Game Drives"
+    ],
+    "room_types": [
+      "Family Room",
+      "Tented Camp",
+      "Villa"
+    ],
+    "rating": null,
+    "review_summary": "",
+    "hotel_category": "Budget",
+    "contact_info": "",
+    "website_url": "",
+    "image_url": "",
+    "source_url": "placeholder://not-a-real-source-replace-me"
+  },
+  {
+    "hotel_name": "[PLACEHOLDER] Amboseli Budget Hotel 1",
     "location": "Amboseli",
     "county_or_region": "Amboseli",
     "country": "Kenya",
-    "description": "A budget hotel located in Amboseli, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Amboseli and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -741,20 +863,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Amboseli.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Amboseli Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Amboseli Mid-Range Hotel 2",
     "location": "Amboseli",
     "county_or_region": "Amboseli",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Amboseli, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Amboseli and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -771,20 +893,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Amboseli.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Amboseli Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Amboseli Luxury Hotel 3",
     "location": "Amboseli",
     "county_or_region": "Amboseli",
     "country": "Kenya",
-    "description": "A luxury hotel located in Amboseli, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Amboseli and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -801,20 +923,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Amboseli.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Amboseli Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Amboseli Budget Hotel 4",
     "location": "Amboseli",
     "county_or_region": "Amboseli",
     "country": "Kenya",
-    "description": "A budget hotel located in Amboseli, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Amboseli and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -831,20 +953,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Amboseli.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Watamu Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Watamu Budget Hotel 1",
     "location": "Watamu",
     "county_or_region": "Watamu",
     "country": "Kenya",
-    "description": "A budget hotel located in Watamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Watamu and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -861,20 +983,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Watamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Watamu Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Watamu Mid-Range Hotel 2",
     "location": "Watamu",
     "county_or_region": "Watamu",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Watamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Watamu and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -891,20 +1013,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Watamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Watamu Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Watamu Luxury Hotel 3",
     "location": "Watamu",
     "county_or_region": "Watamu",
     "country": "Kenya",
-    "description": "A luxury hotel located in Watamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Watamu and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -921,20 +1043,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Watamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Watamu Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Watamu Budget Hotel 4",
     "location": "Watamu",
     "county_or_region": "Watamu",
     "country": "Kenya",
-    "description": "A budget hotel located in Watamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Watamu and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -951,20 +1073,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Watamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Malindi Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Malindi Budget Hotel 1",
     "location": "Malindi",
     "county_or_region": "Malindi",
     "country": "Kenya",
-    "description": "A budget hotel located in Malindi, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Malindi and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -981,20 +1103,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Malindi.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Malindi Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Malindi Mid-Range Hotel 2",
     "location": "Malindi",
     "county_or_region": "Malindi",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Malindi, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Malindi and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1011,20 +1133,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Malindi.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Malindi Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Malindi Luxury Hotel 3",
     "location": "Malindi",
     "county_or_region": "Malindi",
     "country": "Kenya",
-    "description": "A luxury hotel located in Malindi, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Malindi and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1041,20 +1163,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Malindi.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Malindi Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Malindi Budget Hotel 4",
     "location": "Malindi",
     "county_or_region": "Malindi",
     "country": "Kenya",
-    "description": "A budget hotel located in Malindi, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Malindi and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1071,20 +1193,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Malindi.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kisumu Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Kisumu Budget Hotel 1",
     "location": "Kisumu",
     "county_or_region": "Kisumu",
     "country": "Kenya",
-    "description": "A budget hotel located in Kisumu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Kisumu and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1101,20 +1223,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Kisumu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kisumu Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Kisumu Mid-Range Hotel 2",
     "location": "Kisumu",
     "county_or_region": "Kisumu",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Kisumu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Kisumu and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1131,20 +1253,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Kisumu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kisumu Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Kisumu Luxury Hotel 3",
     "location": "Kisumu",
     "county_or_region": "Kisumu",
     "country": "Kenya",
-    "description": "A luxury hotel located in Kisumu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Kisumu and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1161,20 +1283,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Kisumu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kisumu Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Kisumu Budget Hotel 4",
     "location": "Kisumu",
     "county_or_region": "Kisumu",
     "country": "Kenya",
-    "description": "A budget hotel located in Kisumu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Kisumu and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1191,20 +1313,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Kisumu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Nanyuki Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Nanyuki Budget Hotel 1",
     "location": "Nanyuki",
     "county_or_region": "Nanyuki",
     "country": "Kenya",
-    "description": "A budget hotel located in Nanyuki, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Nanyuki and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1221,20 +1343,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Nanyuki.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Nanyuki Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Nanyuki Mid-Range Hotel 2",
     "location": "Nanyuki",
     "county_or_region": "Nanyuki",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Nanyuki, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Nanyuki and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1251,20 +1373,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Nanyuki.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Nanyuki Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Nanyuki Luxury Hotel 3",
     "location": "Nanyuki",
     "county_or_region": "Nanyuki",
     "country": "Kenya",
-    "description": "A luxury hotel located in Nanyuki, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Nanyuki and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1281,20 +1403,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Nanyuki.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Nanyuki Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Nanyuki Budget Hotel 4",
     "location": "Nanyuki",
     "county_or_region": "Nanyuki",
     "country": "Kenya",
-    "description": "A budget hotel located in Nanyuki, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Nanyuki and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1311,20 +1433,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Nanyuki.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Lamu Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Lamu Budget Hotel 1",
     "location": "Lamu",
     "county_or_region": "Lamu",
     "country": "Kenya",
-    "description": "A budget hotel located in Lamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Lamu and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1341,20 +1463,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Lamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Lamu Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Lamu Mid-Range Hotel 2",
     "location": "Lamu",
     "county_or_region": "Lamu",
     "country": "Kenya",
-    "description": "A mid-range hotel located in Lamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Lamu and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1371,20 +1493,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Lamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Lamu Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Lamu Luxury Hotel 3",
     "location": "Lamu",
     "county_or_region": "Lamu",
     "country": "Kenya",
-    "description": "A luxury hotel located in Lamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Lamu and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1401,20 +1523,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Lamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Lamu Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Lamu Budget Hotel 4",
     "location": "Lamu",
     "county_or_region": "Lamu",
     "country": "Kenya",
-    "description": "A budget hotel located in Lamu, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Lamu and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1431,20 +1553,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Lamu.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Zanzibar Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Zanzibar Budget Hotel 1",
     "location": "Zanzibar",
     "county_or_region": "Zanzibar",
     "country": "Tanzania",
-    "description": "A budget hotel located in Zanzibar, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Zanzibar and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1461,20 +1583,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Zanzibar.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Zanzibar Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Zanzibar Mid-Range Hotel 2",
     "location": "Zanzibar",
     "county_or_region": "Zanzibar",
     "country": "Tanzania",
-    "description": "A mid-range hotel located in Zanzibar, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Zanzibar and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1491,20 +1613,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Zanzibar.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Zanzibar Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Zanzibar Luxury Hotel 3",
     "location": "Zanzibar",
     "county_or_region": "Zanzibar",
     "country": "Tanzania",
-    "description": "A luxury hotel located in Zanzibar, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Zanzibar and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1521,20 +1643,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Zanzibar.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Zanzibar Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Zanzibar Budget Hotel 4",
     "location": "Zanzibar",
     "county_or_region": "Zanzibar",
     "country": "Tanzania",
-    "description": "A budget hotel located in Zanzibar, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Zanzibar and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1551,20 +1673,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Zanzibar.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Arusha Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Arusha Budget Hotel 1",
     "location": "Arusha",
     "county_or_region": "Arusha",
     "country": "Tanzania",
-    "description": "A budget hotel located in Arusha, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Arusha and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1581,20 +1703,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Arusha.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Arusha Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Arusha Mid-Range Hotel 2",
     "location": "Arusha",
     "county_or_region": "Arusha",
     "country": "Tanzania",
-    "description": "A mid-range hotel located in Arusha, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Arusha and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1611,20 +1733,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Arusha.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Arusha Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Arusha Luxury Hotel 3",
     "location": "Arusha",
     "county_or_region": "Arusha",
     "country": "Tanzania",
-    "description": "A luxury hotel located in Arusha, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Arusha and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1641,20 +1763,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Arusha.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Arusha Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Arusha Budget Hotel 4",
     "location": "Arusha",
     "county_or_region": "Arusha",
     "country": "Tanzania",
-    "description": "A budget hotel located in Arusha, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Arusha and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1671,20 +1793,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Arusha.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kampala Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Kampala Budget Hotel 1",
     "location": "Kampala",
     "county_or_region": "Kampala",
     "country": "Uganda",
-    "description": "A budget hotel located in Kampala, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Kampala and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1701,20 +1823,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Kampala.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kampala Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Kampala Mid-Range Hotel 2",
     "location": "Kampala",
     "county_or_region": "Kampala",
     "country": "Uganda",
-    "description": "A mid-range hotel located in Kampala, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Kampala and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1731,20 +1853,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Kampala.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kampala Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Kampala Luxury Hotel 3",
     "location": "Kampala",
     "county_or_region": "Kampala",
     "country": "Uganda",
-    "description": "A luxury hotel located in Kampala, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Kampala and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1761,20 +1883,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Kampala.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Kampala Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Kampala Budget Hotel 4",
     "location": "Kampala",
     "county_or_region": "Kampala",
     "country": "Uganda",
-    "description": "A budget hotel located in Kampala, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Kampala and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1791,20 +1913,20 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Kampala.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Dar es Salaam Budget Hotel 1",
+    "hotel_name": "[PLACEHOLDER] Dar es Salaam Budget Hotel 1",
     "location": "Dar es Salaam",
     "county_or_region": "Dar es Salaam",
     "country": "Tanzania",
-    "description": "A budget hotel located in Dar es Salaam, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Dar es Salaam and adding them to REAL_HOTELS.",
     "price_range": "USD 25-65",
     "min_price_usd": 25,
     "max_price_usd": 65,
@@ -1821,20 +1943,20 @@
       "Deluxe Room",
       "Suite"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Dar es Salaam.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Dar es Salaam Mid-Range Hotel 2",
+    "hotel_name": "[PLACEHOLDER] Dar es Salaam Mid-Range Hotel 2",
     "location": "Dar es Salaam",
     "county_or_region": "Dar es Salaam",
     "country": "Tanzania",
-    "description": "A mid-range hotel located in Dar es Salaam, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real mid-range properties in Dar es Salaam and adding them to REAL_HOTELS.",
     "price_range": "USD 75-115",
     "min_price_usd": 75,
     "max_price_usd": 115,
@@ -1851,20 +1973,20 @@
       "Suite",
       "Family Room"
     ],
-    "rating": 3.7,
-    "review_summary": "Guests describe this mid-range property as a solid choice in Dar es Salaam.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Mid-Range",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Dar es Salaam Luxury Hotel 3",
+    "hotel_name": "[PLACEHOLDER] Dar es Salaam Luxury Hotel 3",
     "location": "Dar es Salaam",
     "county_or_region": "Dar es Salaam",
     "country": "Tanzania",
-    "description": "A luxury hotel located in Dar es Salaam, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real luxury properties in Dar es Salaam and adding them to REAL_HOTELS.",
     "price_range": "USD 190-230",
     "min_price_usd": 190,
     "max_price_usd": 230,
@@ -1881,20 +2003,20 @@
       "Family Room",
       "Tented Camp"
     ],
-    "rating": 4.4,
-    "review_summary": "Guests describe this luxury property as a solid choice in Dar es Salaam.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Luxury",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   },
   {
-    "hotel_name": "Dar es Salaam Budget Hotel 4",
+    "hotel_name": "[PLACEHOLDER] Dar es Salaam Budget Hotel 4",
     "location": "Dar es Salaam",
     "county_or_region": "Dar es Salaam",
     "country": "Tanzania",
-    "description": "A budget hotel located in Dar es Salaam, offering comfortable accommodation for travelers exploring the area.",
+    "description": "Placeholder sample data, not a real hotel. Replace by researching real budget properties in Dar es Salaam and adding them to REAL_HOTELS.",
     "price_range": "USD 40-80",
     "min_price_usd": 40,
     "max_price_usd": 80,
@@ -1911,12 +2033,12 @@
       "Tented Camp",
       "Villa"
     ],
-    "rating": 3.0,
-    "review_summary": "Guests describe this budget property as a solid choice in Dar es Salaam.",
+    "rating": null,
+    "review_summary": "",
     "hotel_category": "Budget",
     "contact_info": "",
     "website_url": "",
     "image_url": "",
-    "source_url": "manual-collection://travel-africa-seed-dataset"
+    "source_url": "placeholder://not-a-real-source-replace-me"
   }
 ]
