@@ -1,0 +1,106 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project uses [Semantic Versioning](https://semver.org/).
+
+---
+
+## [2.0.0] — 2026-07-17
+
+### Added
+- **Live hotel data collection via the OpenStreetMap Overpass API**
+  (`scrape_overpass` / `scrape_all_overpass`) — free, no API key, queries
+  real `tourism=hotel|guest_house|motel|hostel` points of interest within
+  a radius of each location's coordinates (new `LOCATION_COORDS` table
+  covering all 16 required locations). This is a genuine public API, not
+  HTML scraping, so `robots.txt` restrictions on crawlers don't apply.
+  Every returned record's `source_url` points to the actual OSM node/way.
+- **Optional second live source via the Geoapify Places API**
+  (`scrape_geoapify` / `scrape_all_geoapify`) — `accommodation.hotel`
+  category, free tier. Gated behind `GEOAPIFY_API_KEY`; automatically and
+  silently skipped if the key isn't configured, so it's safe to include
+  in the default source list unconditionally.
+- New config settings: `OVERPASS_URL`, `OVERPASS_RADIUS_METERS`,
+  `OVERPASS_DELAY_SECONDS`, `GEOAPIFY_API_KEY`, `GEOAPIFY_URL`,
+  `GEOAPIFY_RADIUS_METERS`, `GEOAPIFY_LIMIT`, `GEOAPIFY_DELAY_SECONDS`.
+
+### Changed
+- **`run_scrape()`'s default source list changed from `["wikivoyage"]` to
+  `["overpass", "geoapify"]`.** Live scraping is now attempted first, with
+  automatic fallback to the curated seed dataset (`REAL_HOTELS` +
+  placeholders) if the live sources return nothing.
+- `scripts/build_pipeline.py` now defaults to the live sources as well.
+
+### Fixed / Investigated
+- Confirmed Wikimedia's `robots.txt` disallows generic bots from crawling
+  `en.wikivoyage.org`. `scrape_wikivoyage()` is **no longer in the default
+  source list** — it's kept in the codebase for reference only, clearly
+  documented as non-functional for an ordinary scraper under current
+  Wikimedia policy.
+
+---
+
+## [1.1.0] — 2026-07-15
+
+### Added
+- `REAL_HOTELS` — **18 genuine, manually-researched hotels** (6 each) for
+  **Nairobi**, **Diani**, and **Maasai Mara**, sourced from public travel
+  sites (Tripadvisor, Booking.com, Kayak, Kenya safari guides). Real
+  names, real general category/positioning, indicative price bands.
+  `rating` intentionally left `null` rather than inventing an unverified
+  number per hotel.
+- `load_real_hotels()` to load just the curated real records independently
+  of the placeholder generator.
+
+### Changed
+- Split the seed dataset generator into two clearly separated parts:
+  `load_real_hotels()` (genuine data) and `generate_placeholder_hotels()`
+  (synthetic filler for the remaining locations). Placeholder records are
+  now explicitly prefixed `[PLACEHOLDER]` in their name and carry
+  `source_url: "placeholder://not-a-real-source-replace-me"`, so they can
+  never be mistaken for real listings again.
+
+### Fixed
+- **v1.0.0's seed dataset contained zero real hotels** — every record was
+  a templated placeholder like `"Nairobi Budget Hotel 1"`. This release
+  addresses that directly for three key locations; the remaining 13
+  locations still used placeholders until v2.0.0 added live scraping.
+
+---
+
+## [1.0.0] — 2026-07-13
+
+### Added
+- Initial release of the full layered RAG pipeline: scraping → cleaning →
+  enrichment → embeddings → vector store → RAG.
+- FastAPI backend with all 8 required endpoints (`/`, `/scrape`,
+  `/upload-data`, `/create-embeddings`, `/ask`, `/hotels`,
+  `/hotels/{location}`, `/plan-trip`).
+- `app/cleaning/normalize.py` — full cleaning/normalization layer (missing
+  names, duplicates, invalid prices, inconsistent locations, ratings,
+  amenities).
+- `app/enrichment/enrich.py` — free geocoding (Nominatim), category
+  inference, nearby-attractions lookup, optional FX conversion.
+- `app/embeddings/embedder.py` — local `sentence-transformers` embeddings,
+  no API key required.
+- `app/vectorstore/store.py` — ChromaDB-backed vector store.
+- `app/rag/pipeline.py` — retrieval + pluggable LLM answer generation
+  (Groq → OpenAI → local fallback) + trip planning.
+- `scrape_wikivoyage()` — HTML scraper for Wikivoyage "Sleep" sections
+  (not yet confirmed against Wikimedia's robots.txt at this stage).
+
+### Known limitation at this version
+- **Hotel data was entirely synthetic.** `generate_seed_dataset()`
+  produced only templated placeholder records (e.g. `"Diani Mid-Range
+  Hotel 2"`) across all 16 required locations — no real hotel names,
+  addresses, or prices anywhere in the dataset. This was sufficient to
+  exercise the pipeline end-to-end (cleaning, enrichment, embeddings,
+  retrieval, RAG) but not representative of real-world data. Addressed
+  incrementally in v1.1.0 (real hotels for 3 key locations) and v2.0.0
+  (live scraping for all locations).
+
+[2.0.0]: https://github.com/<your-org>/<your-repo>/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/<your-org>/<your-repo>/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/<your-org>/<your-repo>/releases/tag/v1.0.0

@@ -14,22 +14,36 @@ explicitly disallow automated scraping in their robots.txt / Terms of Service.
 Scraping them would violate this project's own ethical guidelines, so this
 module does NOT target those sites.
 
-Three complementary, policy-compliant sources are provided:
+Several complementary, policy-compliant sources are provided:
 
-1. `scrape_wikivoyage(location)` -- pulls openly-licensed (CC-BY-SA) "Sleep"
-   section listings from Wikivoyage city guides, which explicitly allow
-   reuse and generally welcome respectful automated access.
+1. `scrape_all_overpass(locations)` -- queries the OpenStreetMap Overpass
+   API for real, named `tourism=hotel|guest_house|motel` points of interest
+   near each location's coordinates. This is a genuine public API (not HTML
+   scraping), so robots.txt doesn't apply -- it's free, needs no API key,
+   and is the DEFAULT live source. See LOCATION_COORDS below.
 
-2. `load_real_hotels()` -- a small set of REAL, manually-researched hotels
+2. `scrape_all_geoapify(locations)` -- OPTIONAL second live source using the
+   Geoapify Places API (`accommodation.hotel` category). Free tier, but
+   requires a free API key in `GEOAPIFY_API_KEY` (.env) -- automatically
+   skipped if that key isn't set.
+
+3. `scrape_wikivoyage(location)` -- kept for reference only and NOT used by
+   default. Wikimedia's robots.txt blocks generic bots from crawling
+   `en.wikivoyage.org`, so this function is currently non-functional for
+   an ordinary scraper; left in place documenting the approach in case a
+   permitted mirror/API becomes available.
+
+4. `load_real_hotels()` -- a small set of REAL, manually-researched hotels
    (actual names, looked up from public travel sites) for a handful of key
    locations: Nairobi, Diani, Maasai Mara. See REAL_HOTELS below.
 
-3. `generate_placeholder_hotels()` -- clearly-labeled template placeholder
+5. `generate_placeholder_hotels()` -- clearly-labeled template placeholder
    records for the remaining required locations, so the dataset-size
    minimum is still met end-to-end while those locations await real
-   research. Placeholder names are prefixed "[PLACEHOLDER]" and their
-   source_url is "placeholder://not-a-real-source-replace-me" so they can
-   never be mistaken for genuine listings.
+   research or Overpass/Geoapify coverage. Placeholder names are prefixed
+   "[PLACEHOLDER]" and their source_url is
+   "placeholder://not-a-real-source-replace-me" so they can never be
+   mistaken for genuine listings.
 
 Swap in your own scrapers for real hotel listing sites you have permission
 to use (e.g. an official tourism board API, a hotel partner feed, or sites
@@ -63,7 +77,32 @@ _COUNTRY_BY_LOCATION = {
     "Kampala": "Uganda",
 }
 
+# Approximate (lat, lon) center point for each required location, used to
+# radius-query Overpass/Geoapify instead of depending on live geocoding
+# during the scrape step (keeps this layer self-contained and fast).
+LOCATION_COORDS = {
+    "Nairobi": (-1.2921, 36.8219),
+    "Mombasa": (-4.0435, 39.6682),
+    "Diani": (-4.3271, 39.5787),
+    "Naivasha": (-0.7172, 36.4310),
+    "Nakuru": (-0.3031, 36.0800),
+    "Maasai Mara": (-1.5000, 35.1500),
+    "Amboseli": (-2.6524, 37.2606),
+    "Watamu": (-3.3833, 40.0167),
+    "Malindi": (-3.2192, 40.1169),
+    "Kisumu": (-0.0917, 34.7680),
+    "Nanyuki": (0.0167, 37.0667),
+    "Lamu": (-2.2717, 40.9020),
+    "Zanzibar": (-6.1659, 39.2026),
+    "Arusha": (-3.3869, 36.6830),
+    "Kampala": (0.3476, 32.5825),
+    "Dar es Salaam": (-6.7924, 39.2083),
+}
 
+
+# ---------------------------------------------------------------------------
+# robots.txt compliance helper
+# ---------------------------------------------------------------------------
 def is_allowed(url: str, user_agent: str = "*") -> bool:
     """Check robots.txt before fetching a URL. Fails closed (False) on error."""
     try:
@@ -74,6 +113,7 @@ def is_allowed(url: str, user_agent: str = "*") -> bool:
         rp.read()
         return rp.can_fetch(user_agent, url)
     except Exception:
+        # If robots.txt can't be read, be conservative and skip.
         return False
 
 
@@ -93,8 +133,14 @@ def polite_get(url: str) -> Optional[requests.Response]:
         time.sleep(settings.SCRAPER_DELAY_SECONDS)
 
 
+# ---------------------------------------------------------------------------
+# Source 1: Wikivoyage "Sleep" sections (CC-BY-SA, reuse-friendly)
+# ---------------------------------------------------------------------------
 def scrape_wikivoyage(location: str) -> List[Dict]:
-    """Scrape lodging listings from a Wikivoyage city article's "Sleep" section."""
+    """
+    Scrape lodging listings from a Wikivoyage city article's "Sleep" section.
+    Returns a list of raw (uncleaned) hotel dicts.
+    """
     title = location.replace(" ", "_")
     url = f"https://en.wikivoyage.org/wiki/{title}"
     resp = polite_get(url)
@@ -113,7 +159,7 @@ def scrape_wikivoyage(location: str) -> List[Dict]:
     records = []
     for sib in sleep_header.find_all_next():
         if sib.name in ("h2", "h3"):
-            break
+            break  # reached the next section
         if sib.name == "li":
             text = sib.get_text(" ", strip=True)
             if not text:
@@ -147,11 +193,208 @@ def scrape_all_wikivoyage(locations: Optional[List[str]] = None) -> List[Dict]:
     return all_records
 
 
+# ---------------------------------------------------------------------------
+# Source: OpenStreetMap Overpass API (free, no key, genuine API not scraping)
+# ---------------------------------------------------------------------------
+def _overpass_tags_to_record(tags: Dict, location: str, element_type: str, element_id: int) -> Optional[Dict]:
+    name = tags.get("name") or tags.get("name:en")
+    if not name:
+        return None  # skip unnamed lodging nodes -- not usable as a hotel record
+
+    address_parts = [
+        tags.get("addr:housenumber"), tags.get("addr:street"),
+        tags.get("addr:suburb"), tags.get("addr:city"),
+    ]
+    address = ", ".join(p for p in address_parts if p)
+
+    amenities = []
+    if tags.get("internet_access") in ("wlan", "yes"):
+        amenities.append("Free WiFi")
+    if tags.get("swimming_pool") == "yes":
+        amenities.append("Swimming Pool")
+    if tags.get("restaurant") == "yes" or tags.get("amenity") == "restaurant":
+        amenities.append("Restaurant")
+    if tags.get("air_conditioning") == "yes":
+        amenities.append("Air Conditioning")
+
+    description = f"{name} is a {tags.get('tourism', 'hotel').replace('_', ' ')} in {location}"
+    description += f", located at {address}." if address else "."
+
+    return {
+        "hotel_name": name,
+        "location": location,
+        "country": _COUNTRY_BY_LOCATION.get(location, "Kenya"),
+        "description": description,
+        "amenities": amenities,
+        "rating": tags.get("stars"),
+        "contact_info": tags.get("phone") or tags.get("contact:phone") or "",
+        "website_url": tags.get("website") or tags.get("contact:website") or "",
+        "source_url": f"https://www.openstreetmap.org/{element_type}/{element_id}",
+    }
+
+
+def scrape_overpass(location: str) -> List[Dict]:
+    """
+    Query the OpenStreetMap Overpass API for real, named lodging POIs
+    (tourism=hotel|guest_house|motel|hostel) within a radius of a
+    location's coordinates. Returns raw (uncleaned) hotel dicts.
+
+    This is a public API endpoint, not HTML scraping -- robots.txt does
+    not apply -- but the shared public instance is rate-limited/throttled
+    here out of courtesy (OVERPASS_DELAY_SECONDS).
+    """
+    coords = LOCATION_COORDS.get(location)
+    if not coords:
+        print(f"[scraper] no coordinates configured for '{location}', skipping Overpass query")
+        return []
+    lat, lon = coords
+
+    query = f"""
+    [out:json][timeout:{settings.OVERPASS_TIMEOUT_SECONDS}];
+    (
+      node["tourism"~"^(hotel|guest_house|motel|hostel)$"](around:{settings.OVERPASS_RADIUS_METERS},{lat},{lon});
+      way["tourism"~"^(hotel|guest_house|motel|hostel)$"](around:{settings.OVERPASS_RADIUS_METERS},{lat},{lon});
+    );
+    out center tags;
+    """
+
+    try:
+        resp = requests.post(
+            settings.OVERPASS_URL,
+            data={"data": query},
+            headers=HEADERS,
+            timeout=settings.OVERPASS_TIMEOUT_SECONDS,
+        )
+        resp.raise_for_status()
+        elements = resp.json().get("elements", [])
+    except requests.RequestException as e:
+        print(f"[scraper] Overpass query failed for {location}: {e}")
+        return []
+    finally:
+        time.sleep(settings.OVERPASS_DELAY_SECONDS)
+
+    records = []
+    for el in elements:
+        tags = el.get("tags", {})
+        rec = _overpass_tags_to_record(tags, location, el.get("type", "node"), el.get("id", 0))
+        if rec:
+            records.append(rec)
+    return records
+
+
+def scrape_all_overpass(locations: Optional[List[str]] = None) -> List[Dict]:
+    locations = locations or LOCATIONS
+    all_records: List[Dict] = []
+    for loc in locations:
+        try:
+            recs = scrape_overpass(loc)
+            print(f"[scraper] {loc}: {len(recs)} named lodging POIs from Overpass/OSM")
+            all_records.extend(recs)
+        except Exception as e:
+            print(f"[scraper] error querying Overpass for {loc}: {e}")
+    return all_records
+
+
+# ---------------------------------------------------------------------------
+# Source: Geoapify Places API (free tier, OPTIONAL -- requires GEOAPIFY_API_KEY)
+# ---------------------------------------------------------------------------
+def _geoapify_feature_to_record(feature: Dict, location: str) -> Optional[Dict]:
+    props = feature.get("properties", {})
+    name = props.get("name")
+    if not name:
+        return None
+
+    address = props.get("formatted") or ", ".join(
+        p for p in [props.get("address_line1"), props.get("address_line2")] if p
+    )
+
+    return {
+        "hotel_name": name,
+        "location": location,
+        "country": _COUNTRY_BY_LOCATION.get(location, "Kenya"),
+        "description": f"{name} is a hotel in {location}" + (f", located at {address}." if address else "."),
+        "contact_info": props.get("contact", {}).get("phone", "") if isinstance(props.get("contact"), dict) else "",
+        "website_url": props.get("website") or "",
+        "latitude": props.get("lat"),
+        "longitude": props.get("lon"),
+        "source_url": props.get("place_id", "https://www.geoapify.com/places-api"),
+    }
+
+
+def scrape_geoapify(location: str) -> List[Dict]:
+    """
+    Query the Geoapify Places API for hotels near a location. Requires a
+    free API key (GEOAPIFY_API_KEY in .env). Automatically returns an
+    empty list -- with a one-time notice -- if no key is configured, so
+    this source is safe to include in SOURCES unconditionally.
+    """
+    if not settings.GEOAPIFY_API_KEY:
+        print("[scraper] GEOAPIFY_API_KEY not set -- skipping Geoapify source (optional)")
+        return []
+
+    coords = LOCATION_COORDS.get(location)
+    if not coords:
+        return []
+    lat, lon = coords
+
+    try:
+        resp = requests.get(
+            settings.GEOAPIFY_URL,
+            params={
+                "categories": "accommodation.hotel",
+                "filter": f"circle:{lon},{lat},{settings.GEOAPIFY_RADIUS_METERS}",
+                "limit": settings.GEOAPIFY_LIMIT,
+                "apiKey": settings.GEOAPIFY_API_KEY,
+            },
+            timeout=settings.SCRAPER_TIMEOUT_SECONDS,
+        )
+        resp.raise_for_status()
+        features = resp.json().get("features", [])
+    except requests.RequestException as e:
+        print(f"[scraper] Geoapify query failed for {location}: {e}")
+        return []
+    finally:
+        time.sleep(settings.GEOAPIFY_DELAY_SECONDS)
+
+    records = []
+    for feature in features:
+        rec = _geoapify_feature_to_record(feature, location)
+        if rec:
+            records.append(rec)
+    return records
+
+
+def scrape_all_geoapify(locations: Optional[List[str]] = None) -> List[Dict]:
+    if not settings.GEOAPIFY_API_KEY:
+        print("[scraper] GEOAPIFY_API_KEY not set -- Geoapify source skipped entirely")
+        return []
+    locations = locations or LOCATIONS
+    all_records: List[Dict] = []
+    for loc in locations:
+        try:
+            recs = scrape_geoapify(loc)
+            print(f"[scraper] {loc}: {len(recs)} hotels from Geoapify")
+            all_records.extend(recs)
+        except Exception as e:
+            print(f"[scraper] error querying Geoapify for {loc}: {e}")
+    return all_records
+
+
+# ---------------------------------------------------------------------------
+# Source 2a: Real, manually-researched hotels for key locations
+# ---------------------------------------------------------------------------
 # Names, general positioning (budget/mid-range/luxury) and rough nightly USD
 # price bands below were looked up from public travel sites (Tripadvisor,
 # Booking.com, Kayak, and Kenya-focused safari/travel guides) in July 2026.
 # Descriptions are written in our own words, not copied from any source.
-# `rating` is left as None rather than inventing a number we can't verify.
+# Exact prices/ratings fluctuate constantly and are NOT quoted verbatim from
+# any single site -- treat the price bands as indicative, not live pricing,
+# and re-verify before using this commercially. `rating` is left as None
+# here rather than inventing a number we can't verify per-hotel.
+#
+# This is a genuine "manual collection from public sources" dataset per the
+# assignment's own fallback clause -- extend this dict with more locations
+# as you research them.
 REAL_HOTELS: Dict[str, List[Dict]] = {
     "Nairobi": [
         {
@@ -325,7 +568,7 @@ def load_real_hotels() -> List[Dict]:
                 "max_price_usd": h["max_price_usd"],
                 "amenities": h["amenities"],
                 "room_types": h["room_types"],
-                "rating": None,
+                "rating": None,  # not fabricated -- no verified per-hotel rating captured
                 "review_summary": "",
                 "hotel_category": h["hotel_category"],
                 "contact_info": "",
@@ -336,6 +579,9 @@ def load_real_hotels() -> List[Dict]:
     return records
 
 
+# ---------------------------------------------------------------------------
+# Source 2b: Templated placeholder dataset (remaining locations)
+# ---------------------------------------------------------------------------
 _CATEGORY_BY_TIER = ["Budget", "Mid-Range", "Luxury"]
 _AMENITY_POOL = [
     "Free WiFi", "Swimming Pool", "Airport Shuttle", "Restaurant", "Bar",
@@ -348,7 +594,9 @@ _ROOM_TYPES_POOL = ["Standard Room", "Deluxe Room", "Suite", "Family Room", "Ten
 def generate_placeholder_hotels(locations: List[str], target_per_location: int = 4) -> List[Dict]:
     """
     Template-generated placeholder records for locations that don't yet
-    have manually-researched real hotels in REAL_HOTELS above.
+    have manually-researched real hotels in REAL_HOTELS above. Clearly
+    tagged (name prefix + source_url) so they're never confused with real
+    listings. Research and add these locations to REAL_HOTELS to replace them.
     """
     records: List[Dict] = []
     for loc in locations:
@@ -390,7 +638,8 @@ def generate_seed_dataset(target_per_location: int = 4) -> List[Dict]:
     the locations covered in REAL_HOTELS (currently Nairobi, Diani, Maasai
     Mara), plus clearly-labeled placeholder records for the remaining
     required locations so the pipeline still meets the dataset-size
-    minimum end-to-end.
+    minimum end-to-end. Extend REAL_HOTELS location by location to retire
+    the placeholders.
     """
     real_records = load_real_hotels()
     covered = set(REAL_HOTELS.keys())
@@ -399,8 +648,13 @@ def generate_seed_dataset(target_per_location: int = 4) -> List[Dict]:
     return real_records + placeholder_records
 
 
+# ---------------------------------------------------------------------------
+# Orchestration
+# ---------------------------------------------------------------------------
 SOURCES: Dict[str, Callable[[], List[Dict]]] = {
-    "wikivoyage": scrape_all_wikivoyage,
+    "overpass": scrape_all_overpass,      # default live source: free, no key, real API
+    "geoapify": scrape_all_geoapify,      # optional live source: free tier, needs GEOAPIFY_API_KEY
+    "wikivoyage": scrape_all_wikivoyage,  # reference only -- blocked by robots.txt for generic bots
     "seed": generate_seed_dataset,
     "real_only": load_real_hotels,
 }
@@ -409,7 +663,7 @@ SOURCES: Dict[str, Callable[[], List[Dict]]] = {
 def run_scrape(source_keys: Optional[List[str]] = None, use_seed_fallback: bool = True) -> List[Dict]:
     """Run the requested scrapers and merge results. Falls back to seed data
     if live sources return nothing (e.g. no network access, site changed)."""
-    source_keys = source_keys or ["wikivoyage"]
+    source_keys = source_keys or ["overpass", "geoapify"]
     collected: List[Dict] = []
 
     for key in source_keys:
@@ -435,6 +689,9 @@ def save_raw(records: List[Dict], path: str) -> None:
 
 
 if __name__ == "__main__":
-    data = run_scrape(["seed"])
-    save_raw(data, settings.SEED_DATA_PATH)
-    print(f"Saved {len(data)} seed records to {settings.SEED_DATA_PATH}")
+    # Tries live Overpass (+ Geoapify if a key is configured) first, and
+    # automatically falls back to the curated seed dataset if nothing
+    # comes back (e.g. no network access in this environment).
+    data = run_scrape(["overpass", "geoapify"], use_seed_fallback=True)
+    save_raw(data, settings.RAW_DATA_PATH)
+    print(f"Saved {len(data)} records to {settings.RAW_DATA_PATH}")

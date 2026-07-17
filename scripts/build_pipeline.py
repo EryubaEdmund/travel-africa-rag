@@ -3,6 +3,11 @@ Run the whole pipeline once from the command line, without going through
 the API:
 
     python scripts/build_pipeline.py
+
+Equivalent to calling, in order:
+    POST /scrape
+    POST /upload-data
+    POST /create-embeddings
 """
 import json
 import os
@@ -20,7 +25,10 @@ from app.vectorstore import store as vectorstore
 
 def main(sources=None, geocode=False):
     os.makedirs(settings.DATA_DIR, exist_ok=True)
-    sources = sources or ["seed"]
+    # Default: try live Overpass (free, no key) + Geoapify (free, optional
+    # key) first; run_scrape() auto-falls-back to the curated seed dataset
+    # (real + placeholder records) if live sources return nothing.
+    sources = sources or ["overpass", "geoapify"]
 
     print(f"[1/5] Scraping/collecting data from: {sources} ...")
     raw = scraper.run_scrape(source_keys=sources, use_seed_fallback=True)
