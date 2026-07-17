@@ -364,6 +364,12 @@ git log --oneline --decorate
 git tag           # v1.0.0, v1.1.0, v2.0.0
 ```
 
+Draft GitHub Release notes for each tag are in
+[`.github/release-notes/`](.github/release-notes/), ready to paste into
+the Releases page or publish automatically with
+`scripts/publish_github_releases.sh` (see that folder's README for both
+options).
+
 ---
 
 ## Known Limitations & Roadmap
