@@ -7,6 +7,28 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.0.1] — 2026-07-18
+
+### Fixed
+- **Overpass 429 (Too Many Requests) / 504 (Gateway Timeout) errors** seen
+  in real runs against dense locations (Nairobi, Diani, Nakuru) and under
+  general load on the shared public instance. `scrape_overpass()` now
+  retries each request with exponential backoff (honoring a `Retry-After`
+  header when the server sends one) and fails over across a rotation of
+  Overpass mirrors (`OVERPASS_URLS`: overpass-api.de -> kumi.systems ->
+  lz4.overpass-api.de) before giving up on a location.
+- **ChromaDB telemetry crash noise** (`Failed to send telemetry event
+  ClientStartEvent: capture() takes 1 positional argument but 3 were
+  given`) caused by a version mismatch between chromadb's bundled
+  telemetry call and the installed posthog package. Anonymized telemetry
+  is now disabled outright in `PersistentClient` construction.
+
+### Added
+- Config: `OVERPASS_URLS` (replaces single `OVERPASS_URL`),
+  `OVERPASS_MAX_RETRIES_PER_ENDPOINT`, `OVERPASS_BACKOFF_BASE_SECONDS`.
+
+---
+
 ## [2.0.0] — 2026-07-17
 
 ### Added

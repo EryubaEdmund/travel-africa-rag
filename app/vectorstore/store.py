@@ -17,7 +17,11 @@ def _get_collection():
     global _client, _collection
     if _collection is None:
         import chromadb
-        _client = chromadb.PersistentClient(path=settings.CHROMA_PERSIST_DIR)
+        from chromadb.config import Settings as ChromaSettings
+        _client = chromadb.PersistentClient(
+            path=settings.CHROMA_PERSIST_DIR,
+            settings=ChromaSettings(anonymized_telemetry=False),
+        )
         _collection = _client.get_or_create_collection(
             name=settings.CHROMA_COLLECTION,
             metadata={"hnsw:space": "cosine"},

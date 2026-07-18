@@ -233,6 +233,51 @@ def _overpass_tags_to_record(tags: Dict, location: str, element_type: str, eleme
     }
 
 
+def _query_overpass_with_retry(query: str, location: str) -> List[Dict]:
+    """
+    POST an Overpass QL query, retrying with exponential backoff on
+    429 (rate limited) / 5xx (server-side trouble e.g. gateway timeout),
+    and failing over to the next mirror in OVERPASS_URLS once the current
+    one exhausts its retries. Honors a Retry-After header when present.
+    Returns [] if every mirror is exhausted.
+    """
+    for endpoint_idx, endpoint in enumerate(settings.OVERPASS_URLS):
+        for attempt in range(1, settings.OVERPASS_MAX_RETRIES_PER_ENDPOINT + 1):
+            try:
+                resp = requests.post(
+                    endpoint,
+                    data={"data": query},
+                    headers=HEADERS,
+                    timeout=settings.OVERPASS_TIMEOUT_SECONDS,
+                )
+                if resp.status_code == 429 or 500 <= resp.status_code < 600:
+                    retry_after = resp.headers.get("Retry-After")
+                    wait = (
+                        float(retry_after) if retry_after and retry_after.isdigit()
+                        else settings.OVERPASS_BACKOFF_BASE_SECONDS * (2 ** (attempt - 1))
+                    )
+                    print(
+                        f"[scraper] Overpass {resp.status_code} from {endpoint} for {location} "
+                        f"(attempt {attempt}/{settings.OVERPASS_MAX_RETRIES_PER_ENDPOINT}) -- "
+                        f"waiting {wait:.1f}s"
+                    )
+                    time.sleep(wait)
+                    continue
+
+                resp.raise_for_status()
+                return resp.json().get("elements", [])
+
+            except requests.RequestException as e:
+                print(f"[scraper] Overpass request error from {endpoint} for {location}: {e}")
+                time.sleep(settings.OVERPASS_BACKOFF_BASE_SECONDS * (2 ** (attempt - 1)))
+
+        if endpoint_idx < len(settings.OVERPASS_URLS) - 1:
+            print(f"[scraper] {endpoint} exhausted for {location} -- failing over to next mirror")
+
+    print(f"[scraper] all Overpass mirrors exhausted for {location}")
+    return []
+
+
 def scrape_overpass(location: str) -> List[Dict]:
     """
     Query the OpenStreetMap Overpass API for real, named lodging POIs
@@ -240,8 +285,10 @@ def scrape_overpass(location: str) -> List[Dict]:
     location's coordinates. Returns raw (uncleaned) hotel dicts.
 
     This is a public API endpoint, not HTML scraping -- robots.txt does
-    not apply -- but the shared public instance is rate-limited/throttled
-    here out of courtesy (OVERPASS_DELAY_SECONDS).
+    not apply -- but the shared public instances are rate-limited, so
+    requests are retried with backoff and failed over across
+    OVERPASS_URLS on 429/5xx (see _query_overpass_with_retry). Throttled
+    between locations out of courtesy (OVERPASS_DELAY_SECONDS).
     """
     coords = LOCATION_COORDS.get(location)
     if not coords:
@@ -259,17 +306,7 @@ def scrape_overpass(location: str) -> List[Dict]:
     """
 
     try:
-        resp = requests.post(
-            settings.OVERPASS_URL,
-            data={"data": query},
-            headers=HEADERS,
-            timeout=settings.OVERPASS_TIMEOUT_SECONDS,
-        )
-        resp.raise_for_status()
-        elements = resp.json().get("elements", [])
-    except requests.RequestException as e:
-        print(f"[scraper] Overpass query failed for {location}: {e}")
-        return []
+        elements = _query_overpass_with_retry(query, location)
     finally:
         time.sleep(settings.OVERPASS_DELAY_SECONDS)
 

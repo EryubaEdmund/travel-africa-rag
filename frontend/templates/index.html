@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Africa — Kenya &amp; East Africa Trip Planner</title>
+<meta name="description" content="Discover hotels and plan trips across Kenya and East Africa with a sourced, AI-powered travel assistant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="17" cy="17" r="16" stroke="#F4C463" stroke-width="1.5"/>
+        <path d="M4 20c4-3 7 3 11 0s7 3 11 0" stroke="#F4C463" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="17" cy="12" r="3.2" fill="#E8A33D"/>
+      </svg>
+      Travel Africa
+    </a>
+    <div class="topbar-controls">
+      <label class="visually-hidden" for="currency-select">Currency</label>
+      <select class="selector" id="currency-select" title="Display currency preference">
+        <option value="USD" selected>USD $</option>
+        <option value="KES">KES Sh</option>
+        <option value="EUR">EUR €</option>
+        <option value="GBP">GBP £</option>
+      </select>
+      <label class="visually-hidden" for="language-select">Language</label>
+      <select class="selector" id="language-select" title="Interface language">
+        <option value="en" selected>English</option>
+        <option value="sw">Kiswahili</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Kenya &amp; East Africa</p>
+      <h1 class="hero-title">Hey explorer,<br>where are we going <em>today</em>?</h1>
+      <p class="hero-subtitle">Discover Kenya &amp; East Africa with hotel recommendations, live travel insights, and expert trip planning.</p>
+
+      <form class="prompt-form" id="ask-form">
+        <label class="visually-hidden" for="prompt-input">Ask a travel question</label>
+        <input
+          class="prompt-input"
+          id="prompt-input"
+          type="text"
+          placeholder="6 days in Kenya: safari, coast, culture"
+          autocomplete="off"
+          required
+        >
+        <button class="prompt-submit" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          Ask
+        </button>
+      </form>
+
+      <div class="quick-actions">
+        <button class="quick-action" data-prompt="Help me create a new trip to Kenya covering safari, coast, and culture.">Create a new trip</button>
+        <button class="quick-action" data-prompt="What are the best places to explore in Kenya?">Explore Kenya</button>
+        <button class="quick-action" data-prompt="Find affordable hotels for a couple.">Find hotels</button>
+        <button class="quick-action" data-prompt="Plan a 4-day safari covering Maasai Mara and Amboseli.">Plan a safari</button>
+        <button class="quick-action" data-prompt="Suggest an East Africa escape covering Zanzibar and the Kenyan coast.">East Africa escapes</button>
+        <button class="quick-action" data-prompt="Compare Mombasa and Diani for a weekend trip.">Compare destinations</button>
+      </div>
+    </div>
+
+    <svg class="horizon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0,90 L0,58 C60,50 90,66 140,58 C190,50 210,40 250,44 C290,48 300,60 340,58
+        L340,20 L344,20 L344,58 C380,54 400,42 430,46 C470,52 480,64 520,60 C560,56 580,44 610,48
+        C650,52 660,64 700,60 L700,16 L704,16 L704,60 C740,56 760,46 800,50 C840,54 860,66 900,60
+        C940,54 960,44 1000,48 C1040,52 1060,64 1100,58 C1140,52 1170,54 1200,58 L1200,90 Z"/>
+    </svg>
+  </section>
+
+  <section class="destinations" aria-labelledby="destinations-heading">
+    <div class="section-heading">
+      <h2 id="destinations-heading">Where explorers are looking</h2>
+      <span class="section-note">tap to ask</span>
+    </div>
+    <div class="destination-row" id="destination-row">
+      <!-- populated by JS from DESTINATIONS below -->
+    </div>
+  </section>
+
+  <div class="loading" id="loading" hidden>
+    <span class="compass" aria-hidden="true"></span>
+    <span>Scouting hotels across the region…</span>
+  </div>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="error-panel" id="error-panel" hidden>
+      <strong>Couldn't reach the assistant.</strong>
+      <span id="error-message">Check that the API is running at the configured address, then try again.</span>
+    </div>
+
+    <div class="answer-card" id="answer-card" hidden>
+      <p class="eyebrow">Answer</p>
+      <p class="answer-text" id="answer-text"></p>
+    </div>
+
+    <div class="section-heading" id="sources-heading" hidden>
+      <h2>Sourced from</h2>
+      <span class="section-note" id="currency-note">prices in USD</span>
+    </div>
+    <div class="hotel-grid" id="hotel-grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  Travel Africa — a RAG-powered hotel discovery &amp; trip planning assistant for Kenya and East Africa.
+  Built on <a href="#top">the Travel Africa RAG API</a>.
+</footer>
+
+<script>
+(function () {
+  // Change this if your FastAPI backend runs elsewhere.
+  const API_BASE = window.TRAVEL_AFRICA_API_BASE || "http://localhost:8000";
+
+  const DESTINATIONS = [
+    { name: "Nairobi",      tag: "City",    color: "#14213D", prompt: "Recommend hotels in Nairobi for business travelers." },
+    { name: "Maasai Mara",  tag: "Safari",  color: "#E8A33D", prompt: "Which hotels are good for families near Maasai Mara?" },
+    { name: "Diani",        tag: "Coast",   color: "#1F6F6B", prompt: "Find affordable hotels in Diani near the beach." },
+    { name: "Amboseli",     tag: "Safari",  color: "#E8A33D", prompt: "Suggest safari lodges near Amboseli with Kilimanjaro views." },
+    { name: "Zanzibar",     tag: "Coast",   color: "#1F6F6B", prompt: "Recommend beach hotels in Zanzibar for a honeymoon." },
+    { name: "Lamu",         tag: "Culture", color: "#7C8A54", prompt: "What are good places to stay in Lamu Old Town?" },
+  ];
+
+  const el = (id) => document.getElementById(id);
+  const promptInput = el("prompt-input");
+  const askForm = el("ask-form");
+  const loading = el("loading");
+  const results = el("results");
+  const answerCard = el("answer-card");
+  const answerText = el("answer-text");
+  const hotelGrid = el("hotel-grid");
+  const sourcesHeading = el("sources-heading");
+  const errorPanel = el("error-panel");
+  const errorMessage = el("error-message");
+  const currencySelect = el("currency-select");
+  const currencyNote = el("currency-note");
+
+  // --- Populate destination chips ---
+  function renderDestinations() {
+    const row = el("destination-row");
+    row.innerHTML = "";
+    DESTINATIONS.forEach((d) => {
+      const chip = document.createElement("button");
+      chip.className = "destination-chip";
+      chip.type = "button";
+      chip.setAttribute("data-prompt", d.prompt);
+      chip.innerHTML = `
+        <span class="swatch" style="background:${d.color}"></span>
+        <span class="name">${d.name}</span>
+        <span class="tag">${d.tag}</span>
+      `;
+      row.appendChild(chip);
+    });
+  }
+  renderDestinations();
+
+  // --- Quick actions + destination chips fill the prompt box ---
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("[data-prompt]");
+    if (!target) return;
+    promptInput.value = target.getAttribute("data-prompt");
+    promptInput.focus();
+    askForm.requestSubmit();
+  });
+
+  // --- Currency selector: display-only preference, no live FX applied
+  //     to the answer (the /ask endpoint doesn't return per-hotel prices) ---
+  currencySelect.addEventListener("change", () => {
+    currencyNote.textContent = `prices in ${currencySelect.value}`;
+  });
+
+  // --- Language selector: interface copy is English-only for now ---
+  el("language-select").addEventListener("change", (e) => {
+    if (e.target.value !== "en") {
+      e.target.title = "More languages coming soon — showing English";
+    }
+  });
+
+  function renderSources(sources) {
+    hotelGrid.innerHTML = "";
+    if (!sources || sources.length === 0) {
+      sourcesHeading.hidden = true;
+      return;
+    }
+    sourcesHeading.hidden = false;
+    sources.forEach((s) => {
+      const card = document.createElement("article");
+      card.className = "hotel-card";
+      const isLink = typeof s.source_url === "string" && s.source_url.startsWith("http");
+      card.innerHTML = `
+        <p class="hotel-name">${escapeHtml(s.hotel_name || "Unnamed hotel")}</p>
+        <p class="hotel-location">${escapeHtml(s.location || "")}</p>
+        <p class="hotel-source">${
+          isLink
+            ? `Source: <a href="${escapeHtml(s.source_url)}" target="_blank" rel="noopener">${escapeHtml(s.source_url)}</a>`
+            : `Source: ${escapeHtml(s.source_url || "unknown")}`
+        }</p>
+      `;
+      hotelGrid.appendChild(card);
+    });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function askQuestion(question) {
+    loading.hidden = false;
+    results.hidden = true;
+    errorPanel.hidden = true;
+    answerCard.hidden = true;
+
+    try {
+      const response = await fetch(`${API_BASE}/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, top_k: 5 }),
+      });
+
+      if (!response.ok) {
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(detail.detail || `Request failed (${response.status})`);
+      }
+
+      const data = await response.json();
+      answerText.textContent = data.answer || "No answer returned.";
+      answerCard.hidden = false;
+      renderSources(data.sources);
+      results.hidden = false;
+    } catch (err) {
+      errorMessage.textContent = err.message || "Something went wrong. Is the API running?";
+      errorPanel.hidden = false;
+      results.hidden = false;
+    } finally {
+      loading.hidden = true;
+    }
+  }
+
+  askForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const question = promptInput.value.trim();
+    if (!question) return;
+    askQuestion(question);
+  });
+})();
+</script>
+
+</body>
+</html>

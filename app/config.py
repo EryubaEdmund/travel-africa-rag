@@ -58,13 +58,24 @@ class Settings:
 
     # --- Live hotel data source: OpenStreetMap Overpass API (free, no key) ---
     # This is a genuine public API (not HTML scraping), so robots.txt does not
-    # apply. Still throttled and identified out of courtesy to the shared
-    # public instance. Swap OVERPASS_URL for a self-hosted/other public
-    # instance if you hit rate limits: https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances
-    OVERPASS_URL: str = os.getenv("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+    # apply. The public instances are shared and rate-limited, so requests
+    # are throttled, retried with exponential backoff on 429/5xx, and
+    # failed-over across multiple mirrors -- see scrape_overpass() in
+    # app/scraping/scraper.py.
+    # Full mirror list: https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances
+    OVERPASS_URLS: list = [
+        u.strip() for u in os.getenv(
+            "OVERPASS_URLS",
+            "https://overpass-api.de/api/interpreter,"
+            "https://overpass.kumi.systems/api/interpreter,"
+            "https://lz4.overpass-api.de/api/interpreter",
+        ).split(",") if u.strip()
+    ]
     OVERPASS_RADIUS_METERS: int = int(os.getenv("OVERPASS_RADIUS_METERS", "15000"))
     OVERPASS_DELAY_SECONDS: float = float(os.getenv("OVERPASS_DELAY_SECONDS", "2.0"))
     OVERPASS_TIMEOUT_SECONDS: int = 30
+    OVERPASS_MAX_RETRIES_PER_ENDPOINT: int = int(os.getenv("OVERPASS_MAX_RETRIES_PER_ENDPOINT", "2"))
+    OVERPASS_BACKOFF_BASE_SECONDS: float = float(os.getenv("OVERPASS_BACKOFF_BASE_SECONDS", "3.0"))
 
     # --- Optional live hotel data source: Geoapify Places API ---
     # Free tier (~3,000 requests/day at time of writing). Sign up for a free
