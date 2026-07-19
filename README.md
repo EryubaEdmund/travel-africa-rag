@@ -38,8 +38,7 @@ answer.
 
 Travelers researching Kenya & East Africa trips have to piece together
 information from many scattered sites. **Travel Africa** answers
-natural-language questions — *"affordable hotels in Diani near the beach"*,
-*"plan a 6-day Kenya trip covering safari, coast, and culture"* — by
+natural-language questions by
 retrieving relevant, sourced hotel data and generating a grounded answer,
 rather than an LLM guessing from general knowledge.
 
@@ -64,14 +63,14 @@ each layer has one job and can be re-run on its own:
  app/scraping    app/cleaning    app/enrichment    app/embeddings   app/vectorstore     app/rag
 ```
 
-| # | Layer | Module | Responsibility |
-|---|---|---|---|
-| 1 | Scraping | `app/scraping/scraper.py` | Collects raw hotel data from live APIs and curated sources |
-| 2 | Cleaning | `app/cleaning/normalize.py` | Dedupes, fixes prices/ratings, standardizes locations |
-| 3 | Enrichment | `app/enrichment/enrich.py` | Adds category, nearby attractions, geocoding |
-| 4 | Embeddings | `app/embeddings/embedder.py` | Converts records to text and vectors |
-| 5 | Vector Store | `app/vectorstore/store.py` | ChromaDB, persisted to disk, metadata filtering |
-| 6 | RAG | `app/rag/pipeline.py` | Retrieval + LLM answer generation + trip planning |
+| #   | Layer        | Module                       | Responsibility                                             |
+| --- | ------------ | ---------------------------- | ---------------------------------------------------------- |
+| 1   | Scraping     | `app/scraping/scraper.py`    | Collects raw hotel data from live APIs and curated sources |
+| 2   | Cleaning     | `app/cleaning/normalize.py`  | Dedupes, fixes prices/ratings, standardizes locations      |
+| 3   | Enrichment   | `app/enrichment/enrich.py`   | Adds category, nearby attractions, geocoding               |
+| 4   | Embeddings   | `app/embeddings/embedder.py` | Converts records to text and vectors                       |
+| 5   | Vector Store | `app/vectorstore/store.py`   | ChromaDB, persisted to disk, metadata filtering            |
+| 6   | RAG          | `app/rag/pipeline.py`        | Retrieval + LLM answer generation + trip planning          |
 
 Each layer is exposed independently via a matching FastAPI endpoint, so you
 can re-scrape without re-embedding, or re-embed after manually editing the
@@ -140,13 +139,13 @@ violate this project's own ethical-scraping rules, so live data comes from
 genuine public **APIs** instead — `robots.txt` governs crawlers, not API
 endpoints built for programmatic access.
 
-| Source | Type | Key required? | Default? | Notes |
-|---|---|---|---|---|
-| **OpenStreetMap Overpass API** | Live API | No | Yes | Real, named `tourism=hotel\|guest_house\|motel\|hostel` POIs within a radius of each location |
-| **Geoapify Places API** | Live API | Yes (free tier) | Optional | `accommodation.hotel` category; auto-skipped if no key set |
-| **Manually researched real hotels** (`REAL_HOTELS`) | Curated | No | Yes | 18 genuine hotels for Nairobi, Diani, Maasai Mara, hand-researched from public travel sites |
-| **Placeholder generator** | Synthetic | No | Fallback | Clearly labeled `[PLACEHOLDER]` records for locations not yet covered by real research or live API results |
-| **Wikivoyage** (`scrape_wikivoyage`) | HTML scraping | No | Disabled | Kept for reference only — Wikimedia's robots.txt blocks generic bots |
+| Source                                              | Type          | Key required?   | Default? | Notes                                                                                                      |
+| --------------------------------------------------- | ------------- | --------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| **OpenStreetMap Overpass API**                      | Live API      | No              | Yes      | Real, named `tourism=hotel\|guest_house\|motel\|hostel` POIs within a radius of each location              |
+| **Geoapify Places API**                             | Live API      | Yes (free tier) | Optional | `accommodation.hotel` category; auto-skipped if no key set                                                 |
+| **Manually researched real hotels** (`REAL_HOTELS`) | Curated       | No              | Yes      | 18 genuine hotels for Nairobi, Diani, Maasai Mara, hand-researched from public travel sites                |
+| **Placeholder generator**                           | Synthetic     | No              | Fallback | Clearly labeled `[PLACEHOLDER]` records for locations not yet covered by real research or live API results |
+| **Wikivoyage** (`scrape_wikivoyage`)                | HTML scraping | No              | Disabled | Kept for reference only — Wikimedia's robots.txt blocks generic bots                                       |
 
 `run_scrape(source_keys=["overpass", "geoapify"])` tries live sources first
 and automatically falls back to the curated seed dataset if nothing is
@@ -162,16 +161,16 @@ live scraping was added in a later release.
 
 `app/cleaning/normalize.py` handles every case called out in the assignment brief:
 
-| Issue | Handling |
-|---|---|
-| Missing hotel names | Record dropped (unsalvageable) |
-| Duplicates | `hotel_id` = hash of name+location; the richer record wins |
-| Invalid/missing prices | Regex-extracted from free text into a min/max pair |
-| Inconsistent locations | Alias map → canonical location names |
-| Missing descriptions | Auto-generated placeholder from name + location |
-| Empty amenities | Comma/semicolon split + title-case, with a default fallback |
-| Incorrect ratings | Rescaled from 0–10 / 0–100 scales; out-of-range values dropped |
-| Unstructured text | Whitespace normalization throughout |
+| Issue                  | Handling                                                       |
+| ---------------------- | -------------------------------------------------------------- |
+| Missing hotel names    | Record dropped (unsalvageable)                                 |
+| Duplicates             | `hotel_id` = hash of name+location; the richer record wins     |
+| Invalid/missing prices | Regex-extracted from free text into a min/max pair             |
+| Inconsistent locations | Alias map → canonical location names                           |
+| Missing descriptions   | Auto-generated placeholder from name + location                |
+| Empty amenities        | Comma/semicolon split + title-case, with a default fallback    |
+| Incorrect ratings      | Rescaled from 0–10 / 0–100 scales; out-of-range values dropped |
+| Unstructured text      | Whitespace normalization throughout                            |
 
 ---
 
@@ -194,16 +193,16 @@ live scraping was added in a later release.
 
 ## Tech Stack
 
-| Layer | Choice |
-|---|---|
-| Backend framework | FastAPI, Uvicorn, Pydantic |
-| Scraping / HTTP | Requests, BeautifulSoup4, `urllib.robotparser` |
-| Live hotel data | OpenStreetMap Overpass API (free, keyless), Geoapify Places API (free tier, optional key) |
-| Data handling | Pandas, JSON |
-| Embeddings | sentence-transformers (local, free) |
-| Vector database | ChromaDB |
-| Enrichment | OpenStreetMap Nominatim (geocoding), exchangerate.host (FX) — both free, keyless |
-| LLM | Groq or OpenAI chat completions (optional, via env var) |
+| Layer             | Choice                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Backend framework | FastAPI, Uvicorn, Pydantic                                                                |
+| Scraping / HTTP   | Requests, BeautifulSoup4, `urllib.robotparser`                                            |
+| Live hotel data   | OpenStreetMap Overpass API (free, keyless), Geoapify Places API (free tier, optional key) |
+| Data handling     | Pandas, JSON                                                                              |
+| Embeddings        | sentence-transformers (local, free)                                                       |
+| Vector database   | ChromaDB                                                                                  |
+| Enrichment        | OpenStreetMap Nominatim (geocoding), exchangerate.host (FX) — both free, keyless          |
+| LLM               | Groq or OpenAI chat completions (optional, via env var)                                   |
 
 ---
 
@@ -231,16 +230,16 @@ cp .env.example .env   # fill in optional keys — everything works without them
 All configuration is environment-variable driven (`app/config.py`, `.env.example`).
 **Every value is optional** — the app runs with zero keys configured.
 
-| Variable | Purpose | Required? |
-|---|---|---|
-| `GROQ_API_KEY` | LLM answer generation (free tier) | No — falls back to local summarizer |
-| `OPENAI_API_KEY` | Alternative LLM provider | No |
-| `GEOAPIFY_API_KEY` | Optional second live hotel data source | No — source auto-skipped if unset |
-| `EMBEDDING_MODEL` | Sentence-transformers model name | No — sensible default |
-| `CHROMA_PERSIST_DIR` | Where the vector DB is stored on disk | No — defaults to `data/chroma_store` |
-| `OVERPASS_URL` | Overpass API endpoint | No — public instance by default |
-| `NOMINATIM_USER_AGENT` | Required by OSM's usage policy for geocoding | Recommended — set a real contact |
-| `SCRAPER_USER_AGENT` | Identifies this project to the sites/APIs it calls | Recommended |
+| Variable               | Purpose                                            | Required?                            |
+| ---------------------- | -------------------------------------------------- | ------------------------------------ |
+| `GROQ_API_KEY`         | LLM answer generation (free tier)                  | No — falls back to local summarizer  |
+| `OPENAI_API_KEY`       | Alternative LLM provider                           | No                                   |
+| `GEOAPIFY_API_KEY`     | Optional second live hotel data source             | No — source auto-skipped if unset    |
+| `EMBEDDING_MODEL`      | Sentence-transformers model name                   | No — sensible default                |
+| `CHROMA_PERSIST_DIR`   | Where the vector DB is stored on disk              | No — defaults to `data/chroma_store` |
+| `OVERPASS_URL`         | Overpass API endpoint                              | No — public instance by default      |
+| `NOMINATIM_USER_AGENT` | Required by OSM's usage policy for geocoding       | Recommended — set a real contact     |
+| `SCRAPER_USER_AGENT`   | Identifies this project to the sites/APIs it calls | Recommended                          |
 
 ---
 
@@ -327,34 +326,41 @@ functionality it can't back up honestly.
 
 ## API Reference
 
-| Method | Path | Purpose |
-|---|---|---|
-| `GET` | `/` | Health check + indexed hotel count |
-| `POST` | `/scrape` | Run the scraping/collection layer |
-| `POST` | `/upload-data` | Upload CSV/JSON, or clean the last scrape → `data/hotels_clean.json` |
-| `POST` | `/create-embeddings` | Embed cleaned records into ChromaDB |
-| `POST` | `/ask` | Ask a travel question, get an answer + sources |
-| `GET` | `/hotels` | List all indexed hotels |
-| `GET` | `/hotels/{location}` | Hotels for one location |
-| `POST` | `/plan-trip` | Generate a multi-day itinerary |
+| Method | Path                 | Purpose                                                              |
+| ------ | -------------------- | -------------------------------------------------------------------- |
+| `GET`  | `/`                  | Health check + indexed hotel count                                   |
+| `POST` | `/scrape`            | Run the scraping/collection layer                                    |
+| `POST` | `/upload-data`       | Upload CSV/JSON, or clean the last scrape → `data/hotels_clean.json` |
+| `POST` | `/create-embeddings` | Embed cleaned records into ChromaDB                                  |
+| `POST` | `/ask`               | Ask a travel question, get an answer + sources                       |
+| `GET`  | `/hotels`            | List all indexed hotels                                              |
+| `GET`  | `/hotels/{location}` | Hotels for one location                                              |
+| `POST` | `/plan-trip`         | Generate a multi-day itinerary                                       |
 
 <details>
 <summary><strong>Example: POST /ask</strong></summary>
 
 **Request**
+
 ```json
 { "question": "Recommend affordable hotels in Diani for a couple." }
 ```
 
 **Response**
+
 ```json
 {
   "answer": "Here are some affordable hotels in Diani that may be suitable for a couple...",
   "sources": [
-    { "hotel_name": "Eleven Pearl Boutique Hotel & Spa", "location": "Diani", "source_url": "manual-research://travel-africa-real-hotels-2026-07" }
+    {
+      "hotel_name": "Eleven Pearl Boutique Hotel & Spa",
+      "location": "Diani",
+      "source_url": "manual-research://travel-africa-real-hotels-2026-07"
+    }
   ]
 }
 ```
+
 </details>
 
 ---
@@ -382,10 +388,10 @@ functionality it can't back up honestly.
 This project deliberately evolved in stages — see **[CHANGELOG.md](CHANGELOG.md)**
 for full details, and the repo's git tags for the actual commits:
 
-| Version | Highlights |
-|---|---|
-| `v1.0.0` | Initial release — full pipeline, but hotel data was a **fully synthetic, templated seed dataset only** (no real hotel names) |
-| `v1.1.0` | Replaced synthetic names with **18 real, manually-researched hotels** for Nairobi, Diani, and Maasai Mara |
+| Version  | Highlights                                                                                                                                                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `v1.0.0` | Initial release — full pipeline, but hotel data was a **fully synthetic, templated seed dataset only** (no real hotel names)                                                                                                         |
+| `v1.1.0` | Replaced synthetic names with **18 real, manually-researched hotels** for Nairobi, Diani, and Maasai Mara                                                                                                                            |
 | `v2.0.0` | Added **live scraping** via the OpenStreetMap Overpass API (default, free, keyless) and Geoapify Places API (optional); demoted the Wikivoyage scraper to reference-only after confirming Wikimedia's robots.txt blocks generic bots |
 
 ```bash
@@ -420,18 +426,18 @@ options).
 
 ## Evaluation Criteria Mapping
 
-| Area | Marks | Where addressed |
-|---|---|---|
-| Data scraping and data quality | 20 | `app/scraping/scraper.py` — live APIs + curated real hotels |
-| Data cleaning and structuring | 15 | `app/cleaning/normalize.py` |
-| RAG implementation | 25 | `app/embeddings/`, `app/vectorstore/`, `app/rag/pipeline.py` |
-| FastAPI backend | 15 | `app/main.py` — all 8 required endpoints |
-| UI implementation using the template | 15 | `frontend/templates/index.html` + `frontend/static/css/styles.css` |
-| Documentation and presentation | 10 | This README + `CHANGELOG.md` |
+| Area                                 | Marks | Where addressed                                                    |
+| ------------------------------------ | ----- | ------------------------------------------------------------------ |
+| Data scraping and data quality       | 20    | `app/scraping/scraper.py` — live APIs + curated real hotels        |
+| Data cleaning and structuring        | 15    | `app/cleaning/normalize.py`                                        |
+| RAG implementation                   | 25    | `app/embeddings/`, `app/vectorstore/`, `app/rag/pipeline.py`       |
+| FastAPI backend                      | 15    | `app/main.py` — all 8 required endpoints                           |
+| UI implementation using the template | 15    | `frontend/templates/index.html` + `frontend/static/css/styles.css` |
+| Documentation and presentation       | 10    | This README + `CHANGELOG.md`                                       |
 
 ---
 
 ## License
 
 Educational project — adapt freely for coursework. Verify licensing/ToS of
-any third-party data source before using this beyond a class assignment.
+any third-party data source before using this beyond a practical educational project.
