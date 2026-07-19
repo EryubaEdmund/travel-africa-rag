@@ -7,6 +7,32 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.1.0] — 2026-07-19
+
+### Added
+- **Frontend template** in `frontend/` (`templates/index.html` +
+  `static/css/styles.css`), fulfilling the assignment's required
+  template structure and every specified UI element: logo/title, hero
+  with headline + subtitle, prompt input box, 6 quick-action buttons,
+  destination visuals (interactive location chips), currency selector,
+  language selector, hotel recommendation cards with source links, a
+  loading state, and inline error handling.
+- Design concept "A day across the Rift Valley": a dawn-to-dusk color
+  arc (indigo night -> savanna gold -> coast teal) with a hand-drawn
+  acacia-horizon SVG as the page's signature element. Type system:
+  Fraunces (display), Work Sans (body), IBM Plex Mono (data/citations).
+- Frontend wires directly to `POST /ask`, rendering `answer` into an
+  answer card and `sources` into a hotel-card grid with clickable
+  source links where `source_url` is a real URL.
+
+### Notes
+- Currency and language selectors are intentionally display-only: `/ask`
+  doesn't return per-hotel pricing to convert, and interface copy is
+  English-only for now. Documented in the README rather than faking
+  functionality the backend can't back up.
+
+---
+
 ## [2.0.1] — 2026-07-18
 
 ### Fixed

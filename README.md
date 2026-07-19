@@ -5,7 +5,7 @@ Kenya and East Africa, powered by a fully layered Retrieval-Augmented
 Generation (RAG) pipeline — from data collection to a sourced, natural-language
 answer.
 
-> **Version:** 2.0.0 · See [CHANGELOG.md](CHANGELOG.md) for the full version
+> **Version:** 2.1.0 · See [CHANGELOG.md](CHANGELOG.md) for the full version
 > history, including how this project evolved from a manually curated seed
 > dataset to a live, API-driven scraping pipeline.
 
@@ -116,7 +116,14 @@ travel_africa_rag/
 │   ├── hotels_seed.json         # Curated fallback dataset (real + placeholder)
 │   └── hotels_clean.json        # Cleaned/enriched dataset ready for embedding
 ├── scripts/
-│   └── build_pipeline.py        # Run the whole pipeline from the CLI
+│   ├── build_pipeline.py        # Run the whole pipeline from the CLI
+│   └── publish_github_releases.sh
+├── frontend/
+│   ├── templates/
+│   │   └── index.html           # Hero, prompt box, quick actions, results
+│   └── static/css/
+│       └── styles.css           # "A day across the Rift Valley" design system
+├── .github/release-notes/       # Drafted GitHub Release bodies per tag
 ├── requirements.txt
 ├── .env.example
 ├── CHANGELOG.md
@@ -274,25 +281,47 @@ Interactive API docs: **http://localhost:8000/docs**
 
 ## Running the Frontend Template
 
-Use the provided Travel Africa RAG Template as-is:
+A ready-to-use frontend ships in `frontend/`, built on the required
+`templates/index.html` + `static/css/styles.css` structure, with every
+element the brief calls for: hero, prompt box, quick-action buttons,
+destination chips, currency/language selectors, hotel result cards with
+source links, a loading state, and inline error handling.
+
+**Design concept — "A day across the Rift Valley":** the page reads
+top-to-bottom as a single day, from a dawn-toned hero (indigo night
+bleeding into savanna gold, with a hand-drawn acacia horizon as the one
+signature flourish) through a midday results section into a dusk-toned
+destination strip. Palette: Rift Valley indigo `#14213D`, savanna gold
+`#E8A33D`, coast teal `#1F6F6B`, foliage olive `#7C8A54`, parchment ivory
+`#F6F1E4`. Type: **Fraunces** (display), **Work Sans** (body), **IBM Plex
+Mono** (data/citations) — loaded from Google Fonts via CDN, no build step.
 
 ```bash
-python3 -m http.server 8000   # from the template's repo root
+cd frontend
+python3 -m http.server 8000
 # open http://localhost:8000/templates/
 ```
 
-Point its prompt box at this backend's `/ask` endpoint (CORS is open by
-default in `app/main.py` for local development):
+It talks to this backend's `/ask` endpoint out of the box (assumes
+`http://localhost:8000` for the API — override by setting
+`window.TRAVEL_AFRICA_API_BASE` before the page's script runs if your API
+lives elsewhere). CORS is open by default in `app/main.py` for local dev.
 
 ```js
-const response = await fetch("http://localhost:8000/ask", {
+const response = await fetch(`${API_BASE}/ask`, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ question: userQuestion }),
+  body: JSON.stringify({ question, top_k: 5 }),
 });
 const data = await response.json();
-// data.answer, data.sources
+// data.answer, data.sources -> rendered into the answer card + hotel grid
 ```
+
+Notes on scope: the currency and language selectors are present as
+required UI elements, but are intentionally **display-only** — the
+`/ask` response doesn't carry per-hotel pricing to convert, and the
+interface copy is English-only for now, so neither selector fabricates
+functionality it can't back up honestly.
 
 ---
 
@@ -397,7 +426,7 @@ options).
 | Data cleaning and structuring | 15 | `app/cleaning/normalize.py` |
 | RAG implementation | 25 | `app/embeddings/`, `app/vectorstore/`, `app/rag/pipeline.py` |
 | FastAPI backend | 15 | `app/main.py` — all 8 required endpoints |
-| UI implementation using the template | 15 | Connect the provided template's prompt box to `/ask` |
+| UI implementation using the template | 15 | `frontend/templates/index.html` + `frontend/static/css/styles.css` |
 | Documentation and presentation | 10 | This README + `CHANGELOG.md` |
 
 ---
