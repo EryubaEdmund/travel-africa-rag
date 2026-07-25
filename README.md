@@ -34,7 +34,7 @@ answer.
 - [Ethical Scraping Guidelines](#ethical-scraping-guidelines)
 - [Version History](#version-history)
 - [Known Limitations & Roadmap](#known-limitations--roadmap)
-- [Evaluation Criteria Mapping](#evaluation-criteria-mapping)
+- [Impelmentation Highlights](#impelmentation-highlights)
 - [Visuals](#visuals)
 - [License](#license)
 
@@ -425,16 +425,16 @@ git tag
 
 ---
 
-## Evaluation Criteria Mapping
+## Impelmentation Highlights
 
-| Area                                 | Marks | Where addressed                                                    |
-| ------------------------------------ | ----- | ------------------------------------------------------------------ |
-| Data scraping and data quality       | 20    | `app/scraping/scraper.py` — live APIs plus curated real hotels     |
-| Data cleaning and structuring        | 15    | `app/cleaning/normalize.py`                                        |
-| RAG implementation                   | 25    | `app/embeddings/`, `app/vectorstore/`, `app/rag/pipeline.py`       |
-| FastAPI backend                      | 15    | `app/main.py` — all 8 required endpoints                           |
-| UI implementation using the template | 15    | `frontend/templates/index.html` + `frontend/static/css/styles.css` |
-| Documentation and presentation       | 10    | This README and `CHANGELOG.md`                                     |
+| Area                                 | Where addressed                                                    |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| Data scraping and data quality       | `app/scraping/scraper.py` — live APIs plus curated real hotels     |
+| Data cleaning and structuring        | `app/cleaning/normalize.py`                                        |
+| RAG implementation                   | `app/embeddings/`, `app/vectorstore/`, `app/rag/pipeline.py`       |
+| FastAPI backend                      | `app/main.py` — all 8 required endpoints                           |
+| UI implementation using the template | `frontend/templates/index.html` + `frontend/static/css/styles.css` |
+| Documentation and presentation       | This README and `CHANGELOG.md`                                     |
 
 ---
 
